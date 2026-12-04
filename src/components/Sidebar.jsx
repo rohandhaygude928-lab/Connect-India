@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, ClipboardList, Building2, Users, Map, Bell, FileText, Settings, LogOut, PackageCheck, Search } from 'lucide-react';
+import { LayoutDashboard, ClipboardList, Building2, Users, Map, Bell, FileText, Settings, LogOut, PackageCheck } from 'lucide-react';
 import Brand from './Brand.jsx';
 import { useAuth } from '../context/auth.js';
 
 const adminLinks = [
   ['Dashboard', '/admin', LayoutDashboard],
-  ['Emergency Requests', '/admin/requests', ClipboardList],
-  ['NGO Coordination', '/ngo-coordination', Search],
+  ['Requests', '/admin/requests', ClipboardList],
+  ['Map & Tracking', '/admin/map', Map],
   ['Organizations', '/admin/organizations', Building2],
   ['Volunteers', '/admin/volunteers', Users],
-  ['Live Map', '/admin/map', Map],
+  ['Resources', '/ngo-coordination', PackageCheck],
   ['Notifications', '/admin/notifications', Bell],
   ['Reports', '/admin/reports', FileText],
   ['Settings', '/admin/settings', Settings],

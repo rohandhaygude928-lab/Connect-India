@@ -10,6 +10,7 @@
     "preview": "node --env-file-if-exists=.env.local scripts/run-local.js preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.85.0",
     "react": "^19.3.1",

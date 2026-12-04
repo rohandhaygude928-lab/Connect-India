@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 
 const ADMIN_EMAIL = 'dkambresh@gmail.com';
 const ADMIN_NAME = 'Ambresh';
+const ADMIN_PHONE = '7483784428';
 const ADMIN_VERIFICATION_ERROR = 'Verification failed: Name, Email, or Password is incorrect.';
 const ADMIN_PASSWORD = process.env.CONNECT_INDIA_ADMIN_PASSWORD;
 const COOKIE_NAME = 'connect_india_admin';
@@ -125,7 +126,7 @@ const server = createServer(async (request, response) => {
       const token = randomBytes(32).toString('hex');
       sessions.set(token, { email: ADMIN_EMAIL, expiresAt: Date.now() + SESSION_TTL_MS });
       return sendJson(response, 200, {
-        user: { name: ADMIN_NAME, email: ADMIN_EMAIL, role: 'admin' },
+        user: { name: ADMIN_NAME, email: ADMIN_EMAIL, role: 'admin', phone: ADMIN_PHONE },
       }, {
         'Set-Cookie': setSessionCookie(token),
       });
@@ -137,7 +138,7 @@ const server = createServer(async (request, response) => {
         return sendNoContent(response);
       }
       return sendJson(response, 200, {
-        user: { name: ADMIN_NAME, email: ADMIN_EMAIL, role: 'admin' },
+        user: { name: ADMIN_NAME, email: ADMIN_EMAIL, role: 'admin', phone: ADMIN_PHONE },
       });
     }
 

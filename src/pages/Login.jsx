@@ -40,7 +40,7 @@ export default function Login() {
 
   return (
     <div className="auth-page">
-      <div className="auth-brand"><Brand inverse /><p>United for a safer tomorrow.</p></div>
+      <div className="auth-brand"><Brand inverse /><p>UNITED FOR A SAFER TOMORROW.</p></div>
       <form className="auth-card" noValidate={isAdmin} onSubmit={submit}>
         <h1>Welcome back</h1>
         <p>Sign in to your CONNECT INDIA account</p>

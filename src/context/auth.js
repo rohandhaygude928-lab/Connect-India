@@ -25,7 +25,7 @@ export function hasRole(user, role) {
 }
 
 export function isAdminAccount(user) {
-  return normalizeRole(user?.role) === 'Admin'
+  return user?.role === 'admin'
     && typeof user?.name === 'string'
     && user.name.trim().toLowerCase() === 'ambresh'
     && typeof user?.email === 'string'
