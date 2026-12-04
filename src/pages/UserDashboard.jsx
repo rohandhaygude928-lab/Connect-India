@@ -59,8 +59,8 @@ export default function UserDashboard() {
         role="User"
         email={user?.email}
         phone={user?.phone}
-        identifier={user?.memberId || user?.email}
-        identifierLabel={user?.memberId ? 'Member ID' : 'Account Email'}
+        identifier={user?.memberId}
+        identifierLabel={user?.memberId ? 'Member ID' : ''}
         region={[user?.city, user?.district, user?.state].filter(Boolean).join(', ')}
         photo={user?.idPhoto}
         onPhotoChange={photo => updateProfile({ idPhoto: photo })}

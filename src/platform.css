@@ -47,17 +47,18 @@
 .digital-id-details > div { min-width: 0; }
 .digital-id-details dt { color: #8fc5ff; font-size: 8px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
 .digital-id-details dd { margin: 2px 0 0; overflow-wrap: anywhere; color: #fff; font-size: 10px; line-height: 1.3; }
-.digital-id-photo-frame { display: grid; width: 112px; height: 112px; place-items: center; overflow: hidden; border: 4px solid rgba(255,255,255,.85); border-radius: 50%; background: #dcecff; box-shadow: 0 7px 20px rgba(0,0,0,.18); }
-.digital-id-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.digital-id-photo-frame { display: grid; width: 112px; height: 112px; aspect-ratio: 1 / 1; flex: 0 0 auto; place-items: center; overflow: hidden; border: 4px solid rgba(255,255,255,.85); border-radius: 50%; background: #dcecff; box-shadow: 0 7px 20px rgba(0,0,0,.18); }
+.digital-id-photo-frame img { display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
 .digital-id-photo-frame span { color: #0866d9; font-family: Manrope, sans-serif; font-size: 32px; font-weight: 800; }
 .digital-id-footer { display: flex; justify-content: space-between; gap: 12px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.78); font-size: 8px; font-weight: 700; letter-spacing: .4px; }
 .digital-id-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; margin-top: 12px; }
+.digital-id-actions .btn { white-space: nowrap; }
 .digital-id-upload { position: relative; overflow: hidden; cursor: pointer; }
 .digital-id-upload input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .digital-id-upload:focus-within { outline: 3px solid rgba(8,102,217,.3); outline-offset: 2px; }
 .digital-id-upload.is-disabled { cursor: wait; opacity: .7; }
 .digital-id-feedback { min-height: 18px; margin: 8px 0 0; color: #718096; font-size: 11px; }
-.profile-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.profile-avatar img { display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1; border-radius: inherit; object-fit: cover; object-position: center; }
 .admin-mobile-navigation { display: none; }
 .donate-payment-layout { align-items: start; grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr); }
 .donation-form { min-width: 0; }
@@ -202,9 +203,9 @@
   .digital-id-body { grid-template-columns: minmax(0, 1fr) 90px; gap: 10px; }
   .digital-id-photo-frame { width: 86px; height: 86px; border-width: 3px; }
   .digital-id-photo-frame span { font-size: 25px; }
-  .digital-id-details { gap: 7px 10px; }
-  .digital-id-actions { justify-content: stretch; }
-  .digital-id-actions .btn { flex: 1 1 145px; justify-content: center; }
+  .digital-id-details { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .digital-id-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .digital-id-actions .btn { width: 100%; min-width: 0; justify-content: center; padding-right: 10px; padding-left: 10px; }
   .digital-id-footer { font-size: 7px; }
   .digital-id-watermark { right: 2%; width: 55%; }
   .organization-pending-card { margin: 18px auto 70px; padding: 22px; }
@@ -230,6 +231,14 @@
   .admin-profile-page .profile-header { min-height: 112px; padding: 15px; }
   .admin-profile-page .profile-header .btn { display: inline-flex; margin-left: auto; }
   .admin-profile-page .profile-avatar { width: 54px; height: 54px; flex: 0 0 54px; font-size: 21px; }
+  .digital-id-head { flex-wrap: wrap; }
+  .digital-id-brand { flex: 1 1 175px; }
+  .digital-id-role { max-width: 100%; flex: 0 0 auto; }
+  .digital-id-body { grid-template-columns: minmax(0, 1fr) 76px; }
+  .digital-id-photo-frame { width: 72px; height: 72px; }
+  .digital-id-photo-frame span { font-size: 22px; }
+  .digital-id-actions { grid-template-columns: minmax(0, 1fr); }
+  .digital-id-footer { align-items: flex-start; flex-direction: column; gap: 4px; }
   .map-filters { grid-template-columns: minmax(0, 1fr); }
   .map-filters select,.map-filters input { min-width: min(220px, 100%); }
   .map-filters .map-state-filter { min-width: min(300px, 100%); font-size: 12px; }

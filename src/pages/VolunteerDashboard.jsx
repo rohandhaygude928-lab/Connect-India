@@ -32,8 +32,8 @@ export default function VolunteerDashboard() {
         role="Volunteer"
         email={application.email}
         phone={application.phone || user?.phone}
-        identifier={application.volunteerId || user?.volunteerId || application.email}
-        identifierLabel={application.volunteerId || user?.volunteerId ? 'Volunteer ID' : 'Account Email'}
+        identifier={application.volunteerId || user?.volunteerId}
+        identifierLabel={application.volunteerId || user?.volunteerId ? 'Volunteer ID' : ''}
         region={[
           application.city,
           application.district,

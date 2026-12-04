@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Download, Printer, Upload } from 'lucide-react';
 import connectIndiaLogo from '../assets/connect-india-logo.png';
 
@@ -61,12 +61,40 @@ function fitText(context, value, maxWidth) {
   return `${text.trimEnd()}...`;
 }
 
+function drawCoverImage(context, image, x, y, size) {
+  const imageRatio = image.naturalWidth / image.naturalHeight;
+  let sourceX = 0;
+  let sourceY = 0;
+  let sourceWidth = image.naturalWidth;
+  let sourceHeight = image.naturalHeight;
+
+  if (imageRatio > 1) {
+    sourceWidth = image.naturalHeight;
+    sourceX = (image.naturalWidth - sourceWidth) / 2;
+  } else if (imageRatio < 1) {
+    sourceHeight = image.naturalWidth;
+    sourceY = (image.naturalHeight - sourceHeight) / 2;
+  }
+
+  context.drawImage(
+    image,
+    sourceX,
+    sourceY,
+    sourceWidth,
+    sourceHeight,
+    x,
+    y,
+    size,
+    size,
+  );
+}
+
 function drawCircularImage(context, image, x, y, size) {
   context.save();
   context.beginPath();
   context.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
   context.clip();
-  context.drawImage(image, x, y, size, size);
+  drawCoverImage(context, image, x, y, size);
   context.restore();
 }
 
@@ -148,7 +176,7 @@ async function renderIdCard({
   context.fillText(fitText(context, name || 'Connect India Member', 690), 68, 226);
 
   const details = [
-    [identifierLabel || 'ACCOUNT ID', identifier || email || 'Not provided'],
+    ...(identifier ? [[identifierLabel || 'ACCOUNT ID', identifier]] : []),
     ['EMAIL', email || 'Not provided'],
     ['PHONE', phone || 'Not provided'],
     ...(representative ? [['REPRESENTATIVE', representative]] : []),
@@ -226,7 +254,6 @@ export default function DigitalIdCard({
   photo,
   onPhotoChange,
 }) {
-  const inputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [message, setMessage] = useState('');
@@ -321,10 +348,10 @@ export default function DigitalIdCard({
               <h2>{name || 'Connect India Member'}</h2>
               {representative && <p className="digital-id-representative">Representative: {representative}</p>}
               <dl className="digital-id-details">
-                <div>
+                {identifier && <div>
                   <dt>{identifierLabel || 'Account ID'}</dt>
-                  <dd>{identifier || email || 'Not provided'}</dd>
-                </div>
+                  <dd>{identifier}</dd>
+                </div>}
                 {email && <div><dt>Email</dt><dd>{email}</dd></div>}
                 {phone && <div><dt>Phone</dt><dd>{phone}</dd></div>}
                 {region && <div><dt>Region</dt><dd>{region}</dd></div>}
@@ -349,7 +376,6 @@ export default function DigitalIdCard({
           <Upload size={16} aria-hidden="true" />
           {uploading ? 'Processing photo...' : photo ? 'Upload / Change ID Photo' : 'Upload ID Photo'}
           <input
-            ref={inputRef}
             type="file"
             accept="image/jpeg,image/png,image/webp"
             aria-label="Upload or change ID photo (JPG, PNG, or WEBP, up to 3 MB)"

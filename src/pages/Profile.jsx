@@ -111,11 +111,11 @@ export default function Profile() {
         email={isOrganization ? organization?.email || user?.email : user?.email}
         phone={isOrganization ? organization?.phone || user?.phone : volunteerApplication?.phone || user?.phone}
         identifier={isOrganization ? organization?.id || user?.organizationId : isVolunteer
-          ? volunteerApplication?.volunteerId || user?.volunteerId || user?.email
-          : user?.memberId || user?.email}
+          ? volunteerApplication?.volunteerId || user?.volunteerId
+          : user?.memberId}
         identifierLabel={isOrganization ? 'Organization ID' : isVolunteer
-          ? volunteerApplication?.volunteerId || user?.volunteerId ? 'Volunteer ID' : 'Account Email'
-          : user?.memberId ? 'Member ID' : 'Account Email'}
+          ? volunteerApplication?.volunteerId || user?.volunteerId ? 'Volunteer ID' : ''
+          : user?.memberId ? 'Member ID' : ''}
         representative={isOrganization ? organization?.contactName || user?.name : ''}
         region={isOrganization
           ? [organization?.city, organization?.district, organization?.state].filter(Boolean).join(', ')
