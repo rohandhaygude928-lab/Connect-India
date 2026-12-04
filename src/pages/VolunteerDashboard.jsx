@@ -5,7 +5,7 @@ import { useAuth } from '../context/auth.js';
 import { useCommunity } from '../context/community.js';
 
 export default function VolunteerDashboard() {
-  const { user } = useAuth();
+  const { user, updateProfile } = useAuth();
   const { volunteerApplications, getVolunteerTasks, updateResponderRequest } = useCommunity();
   const [error, setError] = useState('');
   const application = volunteerApplications.find(item => item.email === user?.email?.toLowerCase() && item.status === 'approved');
@@ -27,7 +27,23 @@ export default function VolunteerDashboard() {
   return (
     <div className="dashboard-page volunteer-dashboard">
       <div className="page-title"><div><h1>Volunteer Dashboard</h1><p><ShieldCheck size={16} /> Verified volunteer · {application.state || 'Region not provided'}</p></div><span className="admin-badge status-approved">Approved</span></div>
-      <DigitalIdCard volunteer={application} />
+      <DigitalIdCard
+        name={application.name || user?.name}
+        role="Volunteer"
+        email={application.email}
+        phone={application.phone || user?.phone}
+        identifier={application.volunteerId || user?.volunteerId || application.email}
+        identifierLabel={application.volunteerId || user?.volunteerId ? 'Volunteer ID' : 'Account Email'}
+        region={[
+          application.city,
+          application.district,
+          application.state,
+          ...(Array.isArray(application.serviceStates) ? application.serviceStates : []),
+        ].filter((value, index, list) => value && list.indexOf(value) === index).join(', ')}
+        readiness={application.availability}
+        photo={user?.idPhoto}
+        onPhotoChange={photo => updateProfile({ idPhoto: photo })}
+      />
       {error && <div className="auth-error" role="alert">{error}</div>}
       <section className="panel volunteer-task-list">
         <div className="panel-heading"><h3><ClipboardList size={18} /> Assigned relief tasks</h3><span>{tasks.length} task(s)</span></div>

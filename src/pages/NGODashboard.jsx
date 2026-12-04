@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Building2, CheckCircle2, ClipboardList, Clock3 } from 'lucide-react';
+import DigitalIdCard from '../components/DigitalIdCard.jsx';
 import LiveLocationControl from '../components/LiveLocationControl.jsx';
 import { StateMultiSelect, StateSelect } from '../components/StateFields.jsx';
 import { useAuth } from '../context/auth.js';
@@ -71,6 +72,23 @@ export default function NGODashboard() {
       <div className="stats-grid ngo-stats">
         {stats.map(([value, label, color, Icon]) => <article className="stat-card" key={label}><div className={`stat-icon ${color}`}><Icon size={21} /></div><div><small>{label}</small><strong>{value}</strong></div></article>)}
       </div>
+      {organization && <DigitalIdCard
+        name={organization.name}
+        role="Organization / NGO"
+        email={organization.email}
+        phone={organization.phone}
+        identifier={organization.id}
+        identifierLabel="Organization ID"
+        representative={organization.contactName || user?.name}
+        region={[
+          organization.city,
+          organization.district,
+          organization.state,
+        ].filter(Boolean).join(', ') || (organization.serviceStates || []).join(', ')}
+        readiness={organization.reliefReadiness}
+        photo={organization.idPhoto}
+        onPhotoChange={photo => updateOrganization(organization.id, { idPhoto: photo })}
+      />}
       {error && <div className="auth-error" role="alert">{error}</div>}
       {notice && <div className="success-banner" role="status">{notice}</div>}
       <section className="panel organization-profile-panel">

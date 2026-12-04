@@ -24,10 +24,10 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="dashboard-shell">
+    <div className="dashboard-shell admin-aura-frame">
       <Sidebar role="admin" />
       <div className="dashboard-main">
-        <header className="dashboard-topbar">
+        <header className="dashboard-topbar admin-dashboard-topbar">
           <form className="dashboard-search" role="search" onSubmit={event => {
             event.preventDefault();
             navigate(`/admin/requests?q=${encodeURIComponent(query.trim())}`);

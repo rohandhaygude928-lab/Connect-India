@@ -27,18 +27,69 @@
 .volunteer-application-summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 16px; }
 .volunteer-application-summary h2 { margin: 6px 0; font-size: 18px; }
 .volunteer-application-summary p { margin: 0; color: #718096; font-size: 12px; }
-.digital-id-section { width: min(720px, 100%); margin: 0 auto 18px; }
-.digital-id-card { min-height: 260px; overflow: hidden; border-radius: 16px; padding: 24px 28px; color: #fff; background: linear-gradient(135deg, #071b35 0%, #0c3566 65%, #0866d9 100%); box-shadow: 0 16px 38px rgba(7, 27, 53, .2); }
-.digital-id-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.2); }
-.digital-id-head strong,.digital-id-head span { display: block; }
-.digital-id-head strong { font-family: Manrope, sans-serif; font-size: 20px; }
-.digital-id-head span,.digital-id-label { color: #c5d8f1; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
-.digital-id-head svg { color: #8fe0b8; }
-.digital-id-label { margin-top: 16px; }
-.digital-id-number { margin-top: 5px; color: #fff; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; }
-.digital-id-card h2 { margin: 10px 0 2px; font-family: Manrope, sans-serif; font-size: 23px; }
-.digital-id-card p { margin: 3px 0; color: #d7e4f5; font-size: 12px; overflow-wrap: anywhere; }
-.digital-id-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 12px; }
+.digital-id-section { width: min(920px, 100%); margin: 18px auto 24px; }
+.digital-id-card { position: relative; isolation: isolate; min-height: 300px; overflow: hidden; border-radius: 16px; padding: 0; color: #fff; background: linear-gradient(135deg, #071b35 0%, #0c3566 65%, #0866d9 100%); box-shadow: 0 16px 38px rgba(7, 27, 53, .2); }
+.digital-id-watermark { position: absolute; z-index: 0; right: 7%; bottom: -19%; width: min(40%, 350px); aspect-ratio: 1; border-radius: 50%; opacity: .075; pointer-events: none; }
+.digital-id-content { position: relative; z-index: 1; display: flex; min-height: 300px; flex-direction: column; padding: 19px 22px 14px; }
+.digital-id-head { display: flex; align-items: center; gap: 12px; padding-bottom: 13px; border-bottom: 1px solid rgba(255,255,255,.2); }
+.digital-id-brand { display: flex; min-width: 0; align-items: center; gap: 10px; }
+.digital-id-brand > img { width: 43px; height: 43px; flex: 0 0 auto; border: 2px solid rgba(255,255,255,.8); border-radius: 50%; object-fit: cover; }
+.digital-id-brand strong,.digital-id-brand span { display: block; }
+.digital-id-brand strong { font-family: Manrope, sans-serif; font-size: 15px; letter-spacing: .3px; }
+.digital-id-brand span { margin-top: 2px; color: #c5d8f1; font-size: 8px; font-weight: 800; letter-spacing: .75px; }
+.digital-id-role { max-width: 42%; margin-left: auto; padding: 7px 11px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; background: rgba(255,255,255,.12); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .7px; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.digital-id-body { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) 118px; align-items: center; gap: 14px; padding: 13px 0 11px; }
+.digital-id-info { min-width: 0; }
+.digital-id-eyebrow { color: #8fc5ff; font-size: 9px; font-weight: 800; letter-spacing: 1.3px; }
+.digital-id-info h2 { margin: 4px 0 0; overflow-wrap: anywhere; color: #fff; font-family: Manrope, sans-serif; font-size: 19px; line-height: 1.25; }
+.digital-id-representative { margin: 4px 0 0; color: #d7e4f5; font-size: 10px; overflow-wrap: anywhere; }
+.digital-id-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 12px 0 0; }
+.digital-id-details > div { min-width: 0; }
+.digital-id-details dt { color: #8fc5ff; font-size: 8px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
+.digital-id-details dd { margin: 2px 0 0; overflow-wrap: anywhere; color: #fff; font-size: 10px; line-height: 1.3; }
+.digital-id-photo-frame { display: grid; width: 112px; height: 112px; place-items: center; overflow: hidden; border: 4px solid rgba(255,255,255,.85); border-radius: 50%; background: #dcecff; box-shadow: 0 7px 20px rgba(0,0,0,.18); }
+.digital-id-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.digital-id-photo-frame span { color: #0866d9; font-family: Manrope, sans-serif; font-size: 32px; font-weight: 800; }
+.digital-id-footer { display: flex; justify-content: space-between; gap: 12px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.78); font-size: 8px; font-weight: 700; letter-spacing: .4px; }
+.digital-id-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; margin-top: 12px; }
+.digital-id-upload { position: relative; overflow: hidden; cursor: pointer; }
+.digital-id-upload input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.digital-id-upload:focus-within { outline: 3px solid rgba(8,102,217,.3); outline-offset: 2px; }
+.digital-id-upload.is-disabled { cursor: wait; opacity: .7; }
+.digital-id-feedback { min-height: 18px; margin: 8px 0 0; color: #718096; font-size: 11px; }
+.profile-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+@property --admin-aura-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.admin-aura-frame { position: relative; isolation: isolate; }
+.admin-aura-frame::after {
+  position: fixed;
+  z-index: 80;
+  inset: 5px;
+  border: 2px solid rgba(8,102,217,.32);
+  border-radius: 16px;
+  background: transparent;
+  filter: drop-shadow(0 0 7px rgba(8,102,217,.32));
+  opacity: .78;
+  pointer-events: none;
+  content: "";
+  animation: admin-aura-rotate 11s linear infinite;
+}
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .admin-aura-frame::after {
+    border-color: transparent;
+    background: conic-gradient(from var(--admin-aura-angle), rgba(8,102,217,0), rgba(8,102,217,.88), rgba(22,163,106,.62), rgba(255,153,51,.84), rgba(8,102,217,0) 360deg) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+.admin-profile-page .profile-header { height: auto; min-height: 130px; }
+.admin-profile-page .profile-header > div:nth-child(2) { min-width: 0; }
+.admin-profile-page .profile-header h1 { overflow-wrap: anywhere; }
+@keyframes admin-aura-rotate { to { --admin-aura-angle: 360deg; } }
 .volunteer-task-list { margin-top: 18px; }
 .volunteer-task-list > .admin-record { margin-top: 10px; }
 .request-tracking-select + .tracking-card { margin-top: -28px; }
@@ -99,11 +150,29 @@
 .admin-record-copy .muted { display: block; }
 
 @media (max-width: 780px) {
+  .admin-dashboard-topbar { gap: 8px; }
+  .admin-dashboard-topbar .topbar-actions { flex: 0 0 auto; gap: 6px; min-width: 0; }
+  .admin-dashboard-topbar .topbar-actions .dashboard-profile { display: inline-flex; gap: 6px; min-width: 0; max-width: 142px; padding: 0 3px; border-radius: 8px; }
+  .admin-dashboard-topbar .dashboard-profile > div:last-child { display: block; min-width: 0; overflow: hidden; }
+  .admin-dashboard-topbar .dashboard-profile strong { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+  .admin-dashboard-topbar .dashboard-profile small { display: none; }
+  .admin-dashboard-topbar .dashboard-profile .avatar { width: 34px; height: 34px; flex: 0 0 34px; }
+  .admin-dashboard-topbar .dashboard-search { flex: 1 1 0; min-width: 0; }
+  .admin-dashboard-topbar .dashboard-search input { min-width: 0; }
+  .admin-profile-page .profile-header { flex-wrap: wrap; gap: 12px; padding: 20px; }
+  .admin-profile-page .profile-header h1 { font-size: clamp(20px, 5vw, 25px); }
+  .admin-profile-page .profile-header p { margin: 4px 0 0; }
   .request-tracking-select { width: calc(100% - 32px); margin-bottom: 40px; }
   .tracking-card { padding: 18px; }
-  .digital-id-card { min-height: 240px; padding: 20px; }
+  .digital-id-content { min-height: 270px; padding: 16px; }
+  .digital-id-body { grid-template-columns: minmax(0, 1fr) 90px; gap: 10px; }
+  .digital-id-photo-frame { width: 86px; height: 86px; border-width: 3px; }
+  .digital-id-photo-frame span { font-size: 25px; }
+  .digital-id-details { gap: 7px 10px; }
   .digital-id-actions { justify-content: stretch; }
-  .digital-id-actions .btn { flex: 1; }
+  .digital-id-actions .btn { flex: 1 1 145px; justify-content: center; }
+  .digital-id-footer { font-size: 7px; }
+  .digital-id-watermark { right: 2%; width: 55%; }
   .organization-pending-card { margin: 18px auto 70px; padding: 22px; }
   .volunteer-application-summary { align-items: flex-start; flex-direction: column; }
   .map-toolbar { align-items: stretch; gap: 12px; padding: 18px 16px; }
@@ -116,6 +185,13 @@
 }
 
 @media (max-width: 520px) {
+  .admin-dashboard-topbar { padding: 0 12px; }
+  .admin-dashboard-topbar .dashboard-search { display: none; }
+  .admin-dashboard-topbar .topbar-actions { margin-left: auto; }
+  .admin-dashboard-topbar .dashboard-profile > div:last-child { max-width: 92px; }
+  .admin-profile-page .profile-header { min-height: 112px; padding: 15px; }
+  .admin-profile-page .profile-header .btn { display: inline-flex; margin-left: auto; }
+  .admin-profile-page .profile-avatar { width: 54px; height: 54px; flex: 0 0 54px; font-size: 21px; }
   .map-filters { grid-template-columns: minmax(0, 1fr); }
   .map-filters select,.map-filters input { min-width: min(220px, 100%); }
   .map-filters .map-state-filter { min-width: min(300px, 100%); font-size: 12px; }
@@ -123,11 +199,16 @@
 }
 
 @media print {
-  body.print-volunteer-id * { visibility: hidden !important; }
-  body.print-volunteer-id .digital-id-section,
-  body.print-volunteer-id .digital-id-section * { visibility: visible !important; }
-  body.print-volunteer-id .digital-id-section { position: fixed; top: 24px; left: 24px; width: 720px; margin: 0; }
-  body.print-volunteer-id .digital-id-actions { display: none !important; }
-  body.print-volunteer-id .digital-id-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none; }
+  body.print-digital-id * { visibility: hidden !important; }
+  body.print-digital-id .digital-id-section,
+  body.print-digital-id .digital-id-section * { visibility: visible !important; }
+  body.print-digital-id .digital-id-section { position: fixed; top: 24px; left: 24px; width: 720px; margin: 0; }
+  body.print-digital-id .digital-id-actions { display: none !important; }
+  body.print-digital-id .digital-id-feedback { display: none !important; }
+  body.print-digital-id .digital-id-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-aura-frame::after { animation: none; opacity: .42; }
 }
 

@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Bell, Building2, ClipboardList, HeartHandshake, MapPin, Siren, Users } from 'lucide-react';
+import DigitalIdCard from '../components/DigitalIdCard.jsx';
 import { useAuth } from '../context/auth.js';
 import { useCommunity } from '../context/community.js';
 
 export default function UserDashboard() {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, updateProfile } = useAuth();
   const { requests, volunteerApplications } = useCommunity();
   const ownRequests = requests.filter(request => request.ownerEmail === user?.email?.toLowerCase());
   const volunteerApplication = volunteerApplications.find(item => item.email === user?.email?.toLowerCase());
@@ -53,6 +54,17 @@ export default function UserDashboard() {
         <Link to="/map" className="user-action-card"><MapPin /><strong>Live Response Map</strong><span>View registered response locations.</span></Link>
         <Link to="/volunteer" className="user-action-card"><HeartHandshake /><strong>Apply as Volunteer</strong><span>Apply after signing in; admin approval is required.</span></Link>
       </div>
+      <DigitalIdCard
+        name={user?.name}
+        role="User"
+        email={user?.email}
+        phone={user?.phone}
+        identifier={user?.memberId || user?.email}
+        identifierLabel={user?.memberId ? 'Member ID' : 'Account Email'}
+        region={[user?.city, user?.district, user?.state].filter(Boolean).join(', ')}
+        photo={user?.idPhoto}
+        onPhotoChange={photo => updateProfile({ idPhoto: photo })}
+      />
     </div>
   );
 }
