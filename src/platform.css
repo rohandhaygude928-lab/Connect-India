@@ -58,6 +58,28 @@
 .digital-id-upload.is-disabled { cursor: wait; opacity: .7; }
 .digital-id-feedback { min-height: 18px; margin: 8px 0 0; color: #718096; font-size: 11px; }
 .profile-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.admin-mobile-navigation { display: none; }
+.donate-payment-layout { align-items: start; grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr); }
+.donation-form { min-width: 0; }
+.donate-payment-side { display: grid; min-width: 0; align-content: start; gap: 14px; }
+.upi-payment-card { display: grid; gap: 12px; min-width: 0; padding: 18px; border: 1px solid #e6edf5; border-radius: 12px; color: #17243a; background: #fff; box-shadow: 0 12px 30px rgba(7,27,53,.12); }
+.upi-payment-heading .eyebrow { color: #0866d9; font-size: 9px; }
+.upi-payment-heading h2 { margin: 5px 0 3px; color: #071b35; font-family: Manrope, sans-serif; font-size: 19px; }
+.upi-payment-heading p { margin: 0; color: #718096; font-size: 11px; line-height: 1.5; }
+.upi-qr-frame { width: min(100%, 250px); aspect-ratio: 1; justify-self: center; overflow: hidden; border: 5px solid #101010; border-radius: 11px; background: #050505; }
+.upi-qr-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.upi-qr-fallback { display: grid; height: 100%; align-content: center; justify-items: center; gap: 12px; padding: 20px; color: #dce8f8; text-align: center; }
+.upi-qr-fallback svg { color: #93c4ff; }
+.upi-qr-fallback span { font-size: 12px; line-height: 1.5; }
+.upi-recipient { display: grid; gap: 3px; }
+.upi-recipient span,.upi-id-row > div > span { color: #718096; font-size: 10px; font-weight: 700; }
+.upi-recipient strong { color: #071b35; font-family: Manrope, sans-serif; font-size: 16px; }
+.upi-id-row { display: grid; min-width: 0; gap: 8px; }
+.upi-id-row > div { display: grid; min-width: 0; gap: 4px; }
+.upi-id-row code { display: block; min-width: 0; padding: 9px 10px; overflow-wrap: anywhere; border: 1px solid #e1e9f2; border-radius: 7px; color: #173c65; background: #f7faff; font-size: 12px; font-weight: 700; }
+.upi-copy-button,.upi-pay-button { width: 100%; min-height: 40px; }
+.upi-payment-feedback { margin: 0; color: #718096; font-size: 10px; line-height: 1.5; }
+.upi-payment-feedback.is-error { color: #c9312b; }
 @property --admin-aura-angle {
   syntax: "<angle>";
   inherits: false;
@@ -67,20 +89,20 @@
 .admin-aura-frame::after {
   position: fixed;
   z-index: 80;
-  inset: 5px;
-  border: 2px solid rgba(8,102,217,.32);
+  inset: 7px;
+  border: 4px solid rgba(8,102,217,.48);
   border-radius: 16px;
   background: transparent;
-  filter: drop-shadow(0 0 7px rgba(8,102,217,.32));
-  opacity: .78;
+  filter: drop-shadow(0 0 12px rgba(8,102,217,.62)) drop-shadow(0 0 24px rgba(255,153,51,.34));
+  opacity: .96;
   pointer-events: none;
   content: "";
-  animation: admin-aura-rotate 11s linear infinite;
+  animation: admin-aura-rotate 9s linear infinite;
 }
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
   .admin-aura-frame::after {
     border-color: transparent;
-    background: conic-gradient(from var(--admin-aura-angle), rgba(8,102,217,0), rgba(8,102,217,.88), rgba(22,163,106,.62), rgba(255,153,51,.84), rgba(8,102,217,0) 360deg) border-box;
+    background: conic-gradient(from var(--admin-aura-angle), transparent 0deg, rgba(8,102,217,.22) 18deg, rgba(8,102,217,1) 42deg, rgba(22,163,106,.92) 64deg, rgba(255,153,51,.94) 82deg, rgba(255,153,51,.12) 106deg, transparent 132deg, transparent 360deg) border-box;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -150,13 +172,25 @@
 .admin-record-copy .muted { display: block; }
 
 @media (max-width: 780px) {
+  .donate-payment-layout { display: flex; flex-direction: column; }
+  .donate-payment-side { order: -1; width: 100%; }
+  .donation-form { width: 100%; }
+  .admin-mobile-navigation { display: block; margin: 12px 16px 0; padding: 12px; border: 1px solid #e6edf5; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(7,27,53,.07); }
+  .admin-mobile-navigation-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .admin-mobile-identity { display: flex; min-width: 0; flex: 1 1 auto; align-items: center; gap: 8px; }
+  .admin-mobile-identity > span:last-child { display: grid; min-width: 0; gap: 2px; }
+  .admin-mobile-identity strong { overflow: hidden; color: #17243a; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+  .admin-mobile-identity small { overflow-wrap: anywhere; color: #718096; font-size: 9px; }
+  .admin-mobile-navigation-heading .btn { height: 34px; flex: 0 0 auto; padding: 0 9px; font-size: 11px; }
+  .admin-mobile-navigation-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+  .admin-mobile-navigation-links a { display: flex; min-width: 0; min-height: 42px; align-items: center; gap: 7px; padding: 7px 8px; border: 1px solid #e8eef5; border-radius: 8px; color: #40516a; background: #f9fbfe; font-size: 10px; font-weight: 700; line-height: 1.25; }
+  .admin-mobile-navigation-links a svg { flex: 0 0 16px; color: #0866d9; }
+  .admin-mobile-navigation-links a span { min-width: 0; overflow-wrap: anywhere; }
+  .admin-mobile-navigation-links a.active { border-color: rgba(8,102,217,.3); color: #0866d9; background: #eaf3ff; }
+  .admin-dashboard-topbar .topbar-actions .dashboard-profile,
+  .admin-dashboard-topbar .topbar-actions .dashboard-logout { display: none; }
   .admin-dashboard-topbar { gap: 8px; }
   .admin-dashboard-topbar .topbar-actions { flex: 0 0 auto; gap: 6px; min-width: 0; }
-  .admin-dashboard-topbar .topbar-actions .dashboard-profile { display: inline-flex; gap: 6px; min-width: 0; max-width: 142px; padding: 0 3px; border-radius: 8px; }
-  .admin-dashboard-topbar .dashboard-profile > div:last-child { display: block; min-width: 0; overflow: hidden; }
-  .admin-dashboard-topbar .dashboard-profile strong { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-  .admin-dashboard-topbar .dashboard-profile small { display: none; }
-  .admin-dashboard-topbar .dashboard-profile .avatar { width: 34px; height: 34px; flex: 0 0 34px; }
   .admin-dashboard-topbar .dashboard-search { flex: 1 1 0; min-width: 0; }
   .admin-dashboard-topbar .dashboard-search input { min-width: 0; }
   .admin-profile-page .profile-header { flex-wrap: wrap; gap: 12px; padding: 20px; }
@@ -185,10 +219,14 @@
 }
 
 @media (max-width: 520px) {
+  .upi-payment-card { padding: 16px; }
+  .upi-qr-frame { width: min(100%, 270px); }
   .admin-dashboard-topbar { padding: 0 12px; }
   .admin-dashboard-topbar .dashboard-search { display: none; }
   .admin-dashboard-topbar .topbar-actions { margin-left: auto; }
-  .admin-dashboard-topbar .dashboard-profile > div:last-child { max-width: 92px; }
+  .admin-mobile-navigation { margin-right: 12px; margin-left: 12px; }
+  .admin-mobile-navigation-links { gap: 6px; }
+  .admin-mobile-navigation-links a { padding: 7px; font-size: 9px; }
   .admin-profile-page .profile-header { min-height: 112px; padding: 15px; }
   .admin-profile-page .profile-header .btn { display: inline-flex; margin-left: auto; }
   .admin-profile-page .profile-avatar { width: 54px; height: 54px; flex: 0 0 54px; font-size: 21px; }
@@ -209,6 +247,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .admin-aura-frame::after { animation: none; opacity: .42; }
+  .admin-aura-frame::after { animation: none; opacity: .62; }
 }
 

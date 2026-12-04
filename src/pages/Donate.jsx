@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HeartHandshake } from 'lucide-react';
 import { StateSelect } from '../components/StateFields.jsx';
+import UPIPaymentCard from '../components/UPIPaymentCard.jsx';
 import { useAuth } from '../context/auth.js';
 import { useCommunity } from '../context/community.js';
 
@@ -37,10 +38,10 @@ export default function Donate() {
   return (
     <div className="form-page">
       <div className="page-hero compact donate-hero"><div><span>Support verified relief efforts</span><h1>Offer Funds or Resources</h1><p>Choose an affected region. Admin reviews each offer and routes approved aid to organizations serving that area.</p></div></div>
-      <div className="donate-layout">
+      <div className="donate-layout donate-payment-layout">
         <form className="form-card donation-form" onSubmit={submit}>
           <h2>Submit a contribution offer</h2>
-          <p className="muted">Demo/offline workflow: this records an offer for review. It does not process payments or transfer funds.</p>
+          <p className="muted">This form records a contribution offer for admin review; it does not process the separate UPI payment shown beside it.</p>
           {submitted && <div className="success-banner">Your offer is awaiting admin review. Reference: <strong>{submitted}</strong>. <Link to="/track">View status</Link></div>}
           <div className="category-grid donation-types">
             <label className="category-option"><input type="radio" name="kind" checked={kind === 'fund'} onChange={() => setKind('fund')} />Funds</label>
@@ -58,7 +59,10 @@ export default function Donate() {
           {error && <div className="auth-error" role="alert">{error}</div>}
           <button className="btn btn-primary form-submit"><HeartHandshake size={18} /> Submit for Admin Review</button>
         </form>
-        <aside className="campaign-card"><span>Routing workflow</span><h2>Target the affected region</h2><p>Approved offers are matched to verified organizations whose service areas include the selected state. Personal contact and dispatch details remain pending until admin review.</p><div className="campaign-stat"><b>Admin review</b><span>before routing or dispatch</span></div></aside>
+        <div className="donate-payment-side">
+          <UPIPaymentCard />
+          <aside className="campaign-card"><span>Routing workflow</span><h2>Target the affected region</h2><p>Approved offers are matched to verified organizations whose service areas include the selected state. Personal contact and dispatch details remain pending until admin review.</p><div className="campaign-stat"><b>Admin review</b><span>before routing or dispatch</span></div></aside>
+        </div>
       </div>
     </div>
   );

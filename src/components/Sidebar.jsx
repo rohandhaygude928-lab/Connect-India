@@ -1,21 +1,9 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, ClipboardList, Building2, Users, Map, Bell, FileText, Settings, LogOut, PackageCheck, UserRound } from 'lucide-react';
+import { Building2, ClipboardList, LayoutDashboard, LogOut, PackageCheck } from 'lucide-react';
 import Brand from './Brand.jsx';
 import { useAuth } from '../context/auth.js';
-
-const adminLinks = [
-  ['Dashboard', '/admin', LayoutDashboard],
-  ['Requests', '/admin/requests', ClipboardList],
-  ['Map & Tracking', '/admin/map', Map],
-  ['Organizations', '/admin/organizations', Building2],
-  ['Volunteers', '/admin/volunteers', Users],
-  ['Users', '/admin/users', UserRound],
-  ['Resources', '/ngo-coordination', PackageCheck],
-  ['Notifications', '/admin/notifications', Bell],
-  ['Reports', '/admin/reports', FileText],
-  ['Settings', '/admin/settings', Settings],
-];
+import { ADMIN_LINKS } from '../data/adminNavigation.js';
 
 const ngoLinks = [
   ['Dashboard', '/ngo', LayoutDashboard],
@@ -26,7 +14,7 @@ const ngoLinks = [
 
 export default function Sidebar({ role = 'admin' }) {
   const [logoutError, setLogoutError] = useState('');
-  const links = role === 'ngo' ? ngoLinks : adminLinks;
+  const links = role === 'ngo' ? ngoLinks : ADMIN_LINKS;
   const navigate = useNavigate();
   const { logout } = useAuth();
 
