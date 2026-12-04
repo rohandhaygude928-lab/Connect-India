@@ -89,7 +89,7 @@ export default function LiveMap() {
       </div>
       <LiveLocationControl className="map-live-location" onLocation={setLiveLocation} />
       <div className="leaflet-shell"><MapContainer center={INDIA_CENTER} zoom={INDIA_DEFAULT_ZOOM} minZoom={4} maxZoom={18} maxBounds={INDIA_BOUNDS} maxBoundsViscosity={1} scrollWheelZoom>
-        <TileLayer attribution="&copy; OpenStreetMap contributors &copy; CARTO" url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" noWrap />
+        <TileLayer attribution="&copy; OpenStreetMap contributors" url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" noWrap />
         <FitMapToPlaces places={filteredPlaces} liveLocation={visibleLiveLocation} fitToFilteredPlaces={Boolean(stateFilter || searchTerm)} />
         {visibleLiveLocation && <CircleMarker center={[visibleLiveLocation.latitude, visibleLiveLocation.longitude]} radius={9} pathOptions={{ color: '#0866d9', fillColor: '#4d9cff', fillOpacity: .8 }}><Popup>Your live location</Popup></CircleMarker>}
         {filteredPlaces.map(place => <Marker position={[Number(place.latitude), Number(place.longitude)]} key={`${place.kind}-${place.id}`}><Popup><strong>{place.label}</strong><br />{place.kind}<br />{[place.city, place.district, place.state].filter(Boolean).join(', ')}</Popup></Marker>)}
