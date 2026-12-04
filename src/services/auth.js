@@ -34,13 +34,13 @@ function validateAdminUser(user) {
 }
 
 export async function loginAdmin({ name, email, password }) {
-  const normalizedPassword = typeof password === 'string' ? password.trim() : '';
   if (
     typeof name !== 'string'
     || name.trim().toLowerCase() !== ADMIN_NAME.toLowerCase()
     || typeof email !== 'string'
     || email.trim().toLowerCase() !== ADMIN_EMAIL
-    || normalizedPassword.length === 0
+    || typeof password !== 'string'
+    || password.length === 0
   ) {
     throw new Error(ADMIN_VERIFICATION_ERROR);
   }
@@ -51,10 +51,10 @@ export async function loginAdmin({ name, email, password }) {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password: normalizedPassword }),
+      body: JSON.stringify({ name, email, password }),
     });
   } catch {
-    throw new Error('Admin authentication service is unavailable. Start the local auth server and try again.');
+    throw new Error('Admin authentication service is unavailable. Please try again later.');
   }
   const payload = await readResponse(response, ADMIN_VERIFICATION_ERROR);
   return validateAdminUser(payload?.user);
