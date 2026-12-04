@@ -30,3 +30,12 @@ npm run preview
 ```
 
 `npm run preview` starts the local Admin authentication service alongside Vite Preview. In a production deployment, configure the same secret only on the server and route `/api/auth/admin/*` to the authentication service. Never expose the secret through a `VITE_*` variable.
+
+## Supabase setup
+
+Create `.env.local` from `.env.example` and configure:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+Use only the Supabase publishable key in browser configuration. Keep service-role secrets on the server and never add them to `VITE_*` variables.
