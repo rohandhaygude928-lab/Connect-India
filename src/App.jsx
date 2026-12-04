@@ -10,6 +10,7 @@ import About from './pages/About.jsx';
 import RequestHelp from './pages/RequestHelp.jsx';
 import NGOCoordination from './pages/NGOCoordination.jsx';
 import NGODashboard from './pages/NGODashboard.jsx';
+import NGORequests from './pages/NGORequests.jsx';
 import Donate from './pages/Donate.jsx';
 import Volunteer from './pages/Volunteer.jsx';
 import LiveMap from './pages/LiveMap.jsx';
@@ -87,7 +88,7 @@ export default function App() {
           <Route path="/ngo/pending" element={<Navigate to="/ngo" replace />} />
           <Route path="/ngo" element={<NGOLayout />}>
             <Route index element={<NGODashboard />} />
-            <Route path="requests" element={<NGODashboard />} />
+            <Route path="requests" element={<NGORequests />} />
             <Route path="profile" element={<Profile />} />
             <Route path="reports" element={<NGODashboard />} />
           </Route>

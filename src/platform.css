@@ -42,9 +42,55 @@
 .volunteer-task-list { margin-top: 18px; }
 .volunteer-task-list > .admin-record { margin-top: 10px; }
 .request-tracking-select + .tracking-card { margin-top: -28px; }
-.map-filters { align-items: center; }
-.map-filters label { color: #516174; font-size: 12px; font-weight: 700; }
-.map-filters input { width: min(260px, 30vw); min-height: 38px; border: 1px solid #dce4ed; border-radius: 7px; padding: 8px 10px; }
+.map-page { min-height: 100vh; background: #071b35; }
+.map-toolbar {
+  position: relative;
+  z-index: 1001;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  height: auto;
+  padding: 20px 28px;
+  color: #fff;
+  background: linear-gradient(135deg, #071b35, #12375d);
+}
+.map-toolbar h1 { color: #fff; }
+.map-toolbar p { color: #c2d0e0; }
+.map-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 12px;
+  background: rgba(255,255,255,.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.map-filters label { color: #f0f5fb; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.map-kind-filter { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.map-kind-filter label { flex: 0 0 auto; }
+.map-kind-filter select { flex: 1 1 auto; }
+.map-filters select,.map-filters input {
+  width: 100%;
+  min-width: 220px;
+  min-height: 40px;
+  border: 1px solid #dce4ed;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,.97);
+  color: #17243a;
+  white-space: nowrap;
+}
+.map-filters select { padding-right: 32px; text-overflow: ellipsis; }
+.map-filters select option { white-space: nowrap; }
+.map-filters .map-state-filter { min-width: min(300px, 100%); }
+.map-filters input { min-width: 220px; }
+.leaflet-shell { position: relative; z-index: 0; overflow: hidden; background: #071b35; }
+.map-empty { color: #c2d0e0; }
 .profile-menu a,.profile-menu button { width: 100%; min-height: 44px; padding: 0 9px; border: 0; border-bottom: 1px solid #edf1f6; background: #fff; color: #30425a; display: flex; align-items: center; gap: 9px; font-size: 12px; text-align: left; }
 .profile-menu a:hover,.profile-menu button:hover { color: #0866d9; background: #f7faff; }
 .profile-menu a svg,.profile-menu button svg { width: 17px; color: #0866d9; }
@@ -60,9 +106,20 @@
   .digital-id-actions .btn { flex: 1; }
   .organization-pending-card { margin: 18px auto 70px; padding: 22px; }
   .volunteer-application-summary { align-items: flex-start; flex-direction: column; }
-  .map-toolbar { height: auto; align-items: flex-start; flex-direction: column; gap: 12px; padding: 18px 16px; }
-  .map-filters { width: 100%; flex-wrap: wrap; }
+  .map-toolbar { align-items: stretch; gap: 12px; padding: 18px 16px; }
   .map-filters input { width: 100%; }
+  .leaflet-shell { height: 65vh; min-height: 420px; }
+}
+
+@media (max-width: 1050px) {
+  .map-filters { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .map-filters { grid-template-columns: minmax(0, 1fr); }
+  .map-filters select,.map-filters input { min-width: min(220px, 100%); }
+  .map-filters .map-state-filter { min-width: min(300px, 100%); font-size: 12px; }
+  .leaflet-shell { height: 60vh; min-height: 360px; }
 }
 
 @media print {
