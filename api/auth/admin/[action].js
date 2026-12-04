@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 const ADMIN_EMAIL = 'dkambresh@gmail.com';
 const ADMIN_NAME = 'Ambresh';
 const ADMIN_PHONE = '7483784428';
-const ADMIN_VERIFICATION_ERROR = 'Verification failed: Name, Email, or Password is incorrect.';
+const ADMIN_VERIFICATION_ERROR = 'Verification failed: Email or Password is incorrect.';
 const COOKIE_NAME = 'connect_india_admin';
 const SESSION_TTL_SECONDS = 8 * 60 * 60;
 
@@ -97,13 +97,11 @@ export default function adminAuth(request, response) {
 
   if (action === 'login' && request.method === 'POST') {
     const credentials = getCredentials(request);
-    const name = typeof credentials?.name === 'string' ? credentials.name.trim().toLowerCase() : '';
     const email = typeof credentials?.email === 'string' ? credentials.email.trim().toLowerCase() : '';
     const password = credentials?.password;
 
     if (
-      name !== ADMIN_NAME.toLowerCase()
-      || email !== ADMIN_EMAIL
+      email !== ADMIN_EMAIL
       || typeof password !== 'string'
       || !secureEqual(password, adminPassword)
     ) {

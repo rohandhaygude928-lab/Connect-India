@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { hasRole, useAuth } from './auth.js';
+import { ADMIN_EMAIL, hasRole, useAuth } from './auth.js';
 import { CommunityContext } from './community.js';
 
 const ORGANIZATIONS_KEY = 'connect-india-organizations';
@@ -381,6 +381,24 @@ export function CommunityProvider({ children }) {
     }));
   }
 
+  function resetTestData() {
+    if (!hasRole(user, 'Admin')) throw new Error('Only an administrator can reset test data.');
+    const adminProfiles = readUsers().filter(account => (
+      account.email.trim().toLowerCase() === ADMIN_EMAIL
+      && account.name.trim().toLowerCase() === 'ambresh'
+      && String(account.role).trim().toLowerCase() === 'admin'
+    ));
+    window.localStorage.setItem(USERS_KEY, JSON.stringify(adminProfiles));
+    window.localStorage.removeItem(ORGANIZATIONS_KEY);
+    window.localStorage.removeItem(VOLUNTEERS_KEY);
+    window.localStorage.removeItem(REQUESTS_KEY);
+    window.dispatchEvent(new CustomEvent(USERS_UPDATED_EVENT));
+    setUsers(adminProfiles);
+    setOrganizations([]);
+    setVolunteerApplications([]);
+    setRequests([]);
+  }
+
   function getRoutedOrganizations(request) {
     const targetState = String(request.targetState || request.state || '').trim().toLowerCase();
     const targetDistrict = String(request.targetDistrict || request.district || '').trim().toLowerCase();
@@ -436,6 +454,7 @@ export function CommunityProvider({ children }) {
     reviewVolunteerApplication,
     deleteVolunteerApplication,
     deleteUser,
+    resetTestData,
     getRoutedOrganizations,
     getOrganizationRequests,
     getVolunteerTasks,

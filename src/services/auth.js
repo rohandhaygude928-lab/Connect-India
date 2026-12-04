@@ -2,7 +2,7 @@ import { ADMIN_EMAIL, normalizeRole } from '../context/auth.js';
 
 const ADMIN_NAME = 'Ambresh';
 const ADMIN_PHONE = '7483784428';
-const ADMIN_VERIFICATION_ERROR = 'Verification failed: Name, Email, or Password is incorrect.';
+const ADMIN_VERIFICATION_ERROR = 'Verification failed: Email or Password is incorrect.';
 
 async function readResponse(response, fallbackMessage) {
   const body = await response.text();
@@ -33,11 +33,9 @@ function validateAdminUser(user) {
   return { name: ADMIN_NAME, email: ADMIN_EMAIL, role: 'admin', phone: ADMIN_PHONE };
 }
 
-export async function loginAdmin({ name, email, password }) {
+export async function loginAdmin({ email, password }) {
   if (
-    typeof name !== 'string'
-    || name.trim().toLowerCase() !== ADMIN_NAME.toLowerCase()
-    || typeof email !== 'string'
+    typeof email !== 'string'
     || email.trim().toLowerCase() !== ADMIN_EMAIL
     || typeof password !== 'string'
     || password.length === 0
@@ -51,7 +49,7 @@ export async function loginAdmin({ name, email, password }) {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ email, password }),
     });
   } catch {
     throw new Error('Admin authentication service is unavailable. Please try again later.');

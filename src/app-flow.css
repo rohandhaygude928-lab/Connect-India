@@ -554,3 +554,9 @@
     opacity: 0;
   }
 }
+
+.reset-test-data-panel { margin-top: 16px; }
+.reset-test-data-panel h2 { margin: 0 0 8px; font-size: 16px; }
+.reset-test-data-panel > p:not(.success-banner):not(.auth-error) { max-width: 760px; color: #64758a; font-size: 12px; line-height: 1.6; }
+.reset-test-data-button { background: #fff0ef; border: 1px solid #f1c4c0; color: #c9312b; }
+.reset-test-data-button:hover { background: #ffe6e4; border-color: #eaa7a1; }

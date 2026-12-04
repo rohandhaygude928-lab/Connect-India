@@ -18,7 +18,7 @@ Start the app and its Admin authentication service together:
 npm run dev
 ```
 
-Open the Vite URL printed in the terminal (normally `http://localhost:5173/`). The only Admin identity is **Ambresh**, `dkambresh@gmail.com`; the email comparison is case-insensitive. Admin sessions use an HttpOnly cookie and expire after eight hours or when the local authentication service restarts.
+Open the Vite URL printed in the terminal (normally `http://localhost:5173/`). Sign in with only an email and password; community roles and display names are resolved from registration, and the server identifies the only Admin as **Ambresh**, `dkambresh@gmail.com` (case-insensitive). Admin sessions use an HttpOnly cookie and expire after eight hours or when the local authentication service restarts.
 
 User and NGO accounts activate immediately on registration and sign in to the dashboard for their saved role; community-account role selection is automatic. Passwords are stored only as salted PBKDF2 hashes; raw passwords are not retained or shown to Admins. NGO registrations are active for relief coordination immediately. Volunteer applications still require Admin approval before volunteer tasks and the verified digital ID card are enabled, and relief requests still require Admin approval before routing. Requests, approvals, assignments, profiles, and volunteer IDs currently persist in browser `localStorage`, so they are suitable for local/single-browser workflows but are not shared across devices or users.
 

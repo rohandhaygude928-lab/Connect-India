@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getAdminSession, loginAdmin, logoutAdmin } from '../services/auth.js';
-import { AuthContext, normalizeRole, hasRole } from './auth.js';
+import { ADMIN_EMAIL, AuthContext, normalizeRole, hasRole } from './auth.js';
 
 const STORAGE_KEY = 'connect-india-user';
 const REGISTERED_USERS_KEY = 'connect-india-users';
@@ -184,14 +184,15 @@ export function AuthProvider({ children }) {
   }, []);
 
   async function login(userDetails) {
-    const role = normalizeRole(userDetails?.role);
-    if (!role) throw new Error('Cannot create a session with an unsupported role.');
+    const email = String(userDetails?.email || '').trim().toLowerCase();
+    const password = String(userDetails?.password || '');
+    if (!email) throw new Error('An email address is required to sign in.');
+    if (!password) throw new Error('A password is required to sign in.');
 
-    if (role === 'Admin') {
+    if (email === ADMIN_EMAIL) {
       const adminUser = await loginAdmin({
-        name: userDetails.name,
-        email: userDetails.email,
-        password: userDetails.password,
+        email,
+        password,
       });
       const userWithProfile = restoreAdminProfile(adminUser);
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(userWithProfile));
@@ -199,16 +200,14 @@ export function AuthProvider({ children }) {
       return userWithProfile;
     }
 
-    const email = String(userDetails.email || '').trim().toLowerCase();
     const registeredUser = findRegisteredUser(email);
     if (!registeredUser) throw new Error('No account was found for this email. Please register first.');
-    if (!await verifyPassword(String(userDetails.password || ''), registeredUser.passwordHash)) {
+    if (!await verifyPassword(password, registeredUser.passwordHash)) {
       throw new Error('The email or password is incorrect.');
     }
     const normalizedUser = {
       ...registeredUser,
-      ...userDetails,
-      name: registeredUser?.name || userDetails.name,
+      name: registeredUser.name,
       email,
       role: normalizeRole(registeredUser.role),
       ...(normalizeRole(registeredUser.role) === 'NGO' ? { organizationStatus: 'approved' } : {}),
@@ -226,6 +225,7 @@ export function AuthProvider({ children }) {
 
     const email = String(userDetails.email || '').trim();
     if (!email) throw new Error('An email address is required to register.');
+    if (email.toLowerCase() === ADMIN_EMAIL) throw new Error('This email address is reserved for the Admin account.');
     if (findRegisteredUser(email)) throw new Error('An account with this email address is already registered.');
 
     const password = String(userDetails.password || '');

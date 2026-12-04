@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 const ADMIN_EMAIL = 'dkambresh@gmail.com';
 const ADMIN_NAME = 'Ambresh';
 const ADMIN_PHONE = '7483784428';
-const ADMIN_VERIFICATION_ERROR = 'Verification failed: Name, Email, or Password is incorrect.';
+const ADMIN_VERIFICATION_ERROR = 'Verification failed: Email or Password is incorrect.';
 const ADMIN_PASSWORD = process.env.CONNECT_INDIA_ADMIN_PASSWORD;
 const COOKIE_NAME = 'connect_india_admin';
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
@@ -113,11 +113,9 @@ const server = createServer(async (request, response) => {
       }
 
       const credentials = await readJsonBody(request);
-      const name = typeof credentials.name === 'string' ? credentials.name.trim().toLowerCase() : '';
       const email = typeof credentials.email === 'string' ? credentials.email.trim().toLowerCase() : '';
       if (
-        name !== ADMIN_NAME.toLowerCase()
-        || email !== ADMIN_EMAIL
+        email !== ADMIN_EMAIL
         || !isValidPassword(credentials.password)
       ) {
         return sendJson(response, 401, { message: ADMIN_VERIFICATION_ERROR });
