@@ -41,7 +41,7 @@ export function getDashboardPath(user) {
     case 'User':
       return '/user';
     case 'Volunteer':
-      return '/home';
+      return '/volunteer/dashboard';
     default:
       return '/';
   }

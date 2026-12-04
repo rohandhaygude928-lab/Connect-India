@@ -44,7 +44,7 @@ export default function Login() {
       <form className="auth-card" noValidate={isAdmin} onSubmit={submit}>
         <h1>Welcome back</h1>
         <p>Sign in to your CONNECT INDIA account</p>
-        <label>Role<select value={role} onChange={changeRole}><option>User</option><option>Volunteer</option><option>NGO</option><option>Admin</option></select></label>
+        <label>Account Type<select value={role} onChange={changeRole}><option value="User">Community account (role detected automatically)</option><option value="Admin">Administrator</option></select></label>
         {isAdmin && <label>Admin Name<input name="name" required value={name} onChange={e => setName(e.target.value)} placeholder="Enter Admin name" /></label>}
         <label>{isAdmin ? 'Admin Email' : 'Email Address'}<input name="email" required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" /></label>
         <label>{isAdmin ? 'Admin Password' : 'Password'}<div className="password-field"><input name="password" required value={password} onChange={e => setPassword(e.target.value)} type={show ? 'text' : 'password'} placeholder="Enter password" /><button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>{show ? <EyeOff size={17} /> : <Eye size={17} />}</button></div></label>
@@ -52,7 +52,7 @@ export default function Login() {
         <div className="auth-options"><label><input type="checkbox" /> Remember me</label><button type="button">Forgot password?</button></div>
         <button className="btn btn-primary form-submit">Sign In</button>
         <div className="auth-switch">New to CONNECT INDIA? <Link to="/register">Create an account</Link></div>
-        <small className="demo-auth-note">User, NGO, and Volunteer demo sign-in is not checked against a server.</small>
+        <small className="demo-auth-note">Community accounts are verified against saved registrations. Approved volunteers are routed to their volunteer dashboard automatically.</small>
       </form>
     </div>
   );

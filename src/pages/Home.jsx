@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, Package, Siren, Users } from 'lucide-react';
+import { useCommunity } from '../context/community.js';
+import { getDashboardPath, useAuth } from '../context/auth.js';
 
 export default function Home() {
+  const { user } = useAuth();
+  const { organizations, volunteers, requests } = useCommunity();
+  const registeredOrganizations = organizations;
+  const dashboardPath = getDashboardPath(user);
   const services = [
     [Siren, 'Emergency Response', 'Get immediate assistance through the CONNECT INDIA team.', 'red'],
     [Building2, 'Find Nearby Help', 'Locate hospitals, NGOs and rescue organizations.', 'blue'],
@@ -17,8 +23,8 @@ export default function Home() {
           <h1>Together We Can<br /><em>Save Lives</em></h1>
           <p>Connecting people in need with nearby NGOs, volunteers and emergency support.</p>
           <div className="hero-buttons">
-            <Link className="btn hero-primary" to="/request-help">Request Emergency Help <ArrowRight size={18} /></Link>
-            <Link className="btn hero-secondary" to="/volunteer">Join as Volunteer</Link>
+            <Link className="btn hero-primary" to={user?.role === 'NGO' ? '/ngo' : user?.role === 'Volunteer' ? dashboardPath : '/request-help'}>{user?.role === 'NGO' ? 'Organization Dashboard' : user?.role === 'Volunteer' ? 'Assigned Tasks' : 'Request Emergency Help'} <ArrowRight size={18} /></Link>
+            <Link className="btn hero-secondary" to={user?.role === 'User' ? '/volunteer' : dashboardPath}>{user?.role === 'User' ? 'Apply as Volunteer' : 'Open Dashboard'}</Link>
           </div>
         </div>
         <div className="hero-message">INDIA<br /><strong>STRONGER<br />TOGETHER</strong></div>
@@ -45,7 +51,7 @@ export default function Home() {
       <section className="impact-section">
         <div><span className="eyebrow">Community impact</span><h2>Coordinated help makes<br />a stronger response.</h2></div>
         <div className="impact-grid">
-          <div><strong>48</strong><span>Verified organizations</span></div><div><strong>312</strong><span>Active volunteers</span></div><div><strong>196</strong><span>Resolved requests</span></div>
+          <div><strong>{registeredOrganizations.length}</strong><span>Registered organizations</span></div><div><strong>{volunteers.length}</strong><span>Approved volunteers</span></div><div><strong>{requests.filter(item => item.status === 'resolved').length}</strong><span>Resolved requests</span></div>
         </div>
       </section>
     </>

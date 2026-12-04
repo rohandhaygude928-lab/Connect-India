@@ -1,79 +1,61 @@
 import { useState } from 'react';
-import { Users } from 'lucide-react';
-
-const volunteers = [
-  { id: 'vol-1', name: 'Aarav Kulkarni', skills: 'First aid, logistics', availability: 'On call', village: 'Shivajinagar', district: 'Pune', state: 'Maharashtra' },
-  { id: 'vol-2', name: 'Meera Singh', skills: 'Medical support, communications', availability: 'Weekends', village: 'Ramnagar', district: 'Purnia', state: 'Bihar' },
-  { id: 'vol-3', name: 'Kabir Das', skills: 'Rescue, transport', availability: 'Full time', village: 'Digha', district: 'Patna', state: 'Bihar' },
-  { id: 'vol-4', name: 'Ananya Roy', skills: 'Food distribution, shelter', availability: 'On call', village: 'Sakri', district: 'Madhubani', state: 'Bihar' },
-];
-
-const openRequests = ['CI-4821', 'CI-4817', 'CI-4809'];
+import { MapPin, ShieldCheck, Trash2, Users } from 'lucide-react';
+import { StateSelect } from '../components/StateFields.jsx';
+import { useCommunity } from '../context/community.js';
 
 export default function AdminVolunteers() {
   const [query, setQuery] = useState('');
-  const [assignments, setAssignments] = useState({});
-
-  const filteredVolunteers = volunteers.filter(volunteer => (
-    [volunteer.name, volunteer.skills, volunteer.availability, volunteer.village, volunteer.district, volunteer.state]
+  const [stateFilter, setStateFilter] = useState('');
+  const { volunteerApplications, reviewVolunteerApplication, deleteVolunteerApplication } = useCommunity();
+  const filteredApplications = volunteerApplications.filter(application => (
+    [application.name, application.skills, application.availability, application.city, application.district, application.state, application.email]
+      .filter(Boolean)
       .join(' ')
       .toLowerCase()
       .includes(query.trim().toLowerCase())
+    && (!stateFilter || application.state === stateFilter || application.serviceStates?.includes(stateFilter))
   ));
-
-  function assignVolunteer(id, requestId) {
-    setAssignments(current => ({ ...current, [id]: requestId }));
-  }
 
   return (
     <div className="dashboard-page">
       <div className="page-title">
-        <div>
-          <h1>Volunteers</h1>
-          <p>Review volunteer skills and availability, then assign people to active requests.</p>
-        </div>
+        <div><h1>Volunteer Applications</h1><p>Approve applicants before granting verified volunteer access and task details.</p></div>
       </div>
-      <div className="demo-note">Demo volunteer records: assignments are local to this page.</div>
-      <div className="admin-filter-bar panel" role="search" aria-label="Search volunteers">
-        <label>
-          Search volunteers
-          <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Name, skill, village, district, or state" />
-        </label>
+      <div className="admin-filter-bar panel" role="search" aria-label="Search volunteer applications">
+        <label>Search applications<input value={query} onChange={event => setQuery(event.target.value)} placeholder="Name, skill, location, or email" /></label>
+        <label>Filter by state<StateSelect value={stateFilter} onChange={event => setStateFilter(event.target.value)} /></label>
       </div>
       <div className="admin-record-list">
-        {filteredVolunteers.map(volunteer => {
-          const assignedRequest = assignments[volunteer.id] || '';
+        {filteredApplications.map(application => {
+          const location = [application.city, application.district, application.state].filter(Boolean).join(', ');
           return (
-            <article className="admin-record" key={volunteer.id}>
+            <article className="admin-record" key={application.id}>
               <div className="admin-record-copy">
                 <div className="admin-record-title">
                   <Users size={18} aria-hidden="true" />
-                  <h2>{volunteer.name}</h2>
-                  <span className={`admin-badge ${assignedRequest ? 'status-pending' : 'status-verified'}`}>
-                    {assignedRequest ? `Assigned to ${assignedRequest}` : 'Available'}
-                  </span>
+                  <h2>{application.name}</h2>
+                  <span className={`admin-badge status-${application.status}`}>{application.status}</span>
                 </div>
-                <p>{volunteer.village}, {volunteer.district}, {volunteer.state}</p>
-                <div className="admin-badges">
-                  <span className="admin-badge">{volunteer.availability}</span>
-                  <span className="admin-badge">{volunteer.skills}</span>
-                </div>
+                {location && <p><MapPin size={14} aria-hidden="true" /> {location}</p>}
+                <small>{application.email}{application.phone ? ` · ${application.phone}` : ''}</small>
+                {application.availability && <small>Availability: {application.availability}</small>}
+                {application.skills && <small>Skills: {application.skills}</small>}
+                {application.experience && <small>Experience: {application.experience}</small>}
+                {application.volunteerId && <small>Digital ID: {application.volunteerId}</small>}
+                <small>Submitted {new Date(application.createdAt).toLocaleString()}</small>
+                <small>Password: not collected or stored.</small>
               </div>
               <div className="admin-record-controls">
-                <label className="admin-field">
-                  Assign to request
-                  <select value={assignedRequest} onChange={event => assignVolunteer(volunteer.id, event.target.value)}>
-                    <option value="">Available</option>
-                    {openRequests.map(requestId => <option key={requestId} value={requestId}>{requestId}</option>)}
-                  </select>
-                </label>
+                {application.status !== 'approved' && <button className="btn btn-primary" type="button" onClick={() => reviewVolunteerApplication(application.id, 'approved')}><ShieldCheck size={15} /> Approve</button>}
+                {application.status === 'pending' && <button className="btn btn-outline" type="button" onClick={() => reviewVolunteerApplication(application.id, 'rejected')}>Reject</button>}
+                <button className="btn btn-outline" type="button" onClick={() => {
+                  if (window.confirm(`Delete volunteer application for ${application.name}?`)) deleteVolunteerApplication(application.id);
+                }}><Trash2 size={15} /> Delete</button>
               </div>
             </article>
           );
         })}
-        {filteredVolunteers.length === 0 && (
-          <div className="panel admin-empty">No volunteers match your search.</div>
-        )}
+        {filteredApplications.length === 0 && <div className="panel admin-empty">{volunteerApplications.length ? 'No volunteer applications match your search.' : 'No volunteer applications have been submitted yet.'}</div>}
       </div>
     </div>
   );

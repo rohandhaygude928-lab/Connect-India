@@ -4,6 +4,7 @@ import { AuthContext, normalizeRole, hasRole } from './auth.js';
 
 const STORAGE_KEY = 'connect-india-user';
 const REGISTERED_USERS_KEY = 'connect-india-users';
+const USERS_UPDATED_EVENT = 'connect-india:users-updated';
 
 function readRegisteredUsers() {
   const stored = window.localStorage.getItem(REGISTERED_USERS_KEY);
@@ -34,8 +35,10 @@ function findRegisteredUser(email) {
 function saveRegisteredUser(user, previousEmail = user.email) {
   const currentEmail = user.email.trim().toLowerCase();
   const previousEmailKey = typeof previousEmail === 'string' ? previousEmail.trim().toLowerCase() : '';
+  const existingUser = findRegisteredUser(previousEmailKey || currentEmail);
   const safeUser = { ...user };
   delete safeUser.password;
+  safeUser.passwordHash = safeUser.passwordHash || existingUser?.passwordHash;
 
   const users = readRegisteredUsers().filter(registeredUser => {
     const registeredEmail = registeredUser.email.trim().toLowerCase();
@@ -43,6 +46,35 @@ function saveRegisteredUser(user, previousEmail = user.email) {
   });
   users.push(safeUser);
   window.localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(users));
+  window.dispatchEvent(new CustomEvent(USERS_UPDATED_EVENT));
+}
+
+function toHex(bytes) {
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function fromHex(value) {
+  return new Uint8Array(value.match(/.{2}/g).map(byte => parseInt(byte, 16)));
+}
+
+async function hashPassword(password, salt) {
+  if (!globalThis.crypto?.subtle || !globalThis.crypto?.getRandomValues) {
+    throw new Error('Secure local sign-in is unavailable in this browser.');
+  }
+  const passwordSalt = salt || globalThis.crypto.getRandomValues(new Uint8Array(16));
+  const key = await globalThis.crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await globalThis.crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: passwordSalt, iterations: 210000, hash: 'SHA-256' },
+    key,
+    256,
+  );
+  return { salt: toHex(passwordSalt), hash: toHex(new Uint8Array(bits)) };
+}
+
+async function verifyPassword(password, storedHash) {
+  if (!storedHash || typeof storedHash.salt !== 'string' || typeof storedHash.hash !== 'string') return false;
+  const result = await hashPassword(password, fromHex(storedHash.salt));
+  return result.hash === storedHash.hash;
 }
 
 function restoreAdminProfile(adminUser) {
@@ -71,7 +103,18 @@ function readStoredUser() {
         window.localStorage.removeItem(STORAGE_KEY);
         return null;
       }
-      return { ...findRegisteredUser(user.email), ...user, role };
+      const registeredUser = findRegisteredUser(user.email);
+      const sessionUser = {
+        ...registeredUser,
+        ...user,
+        role: normalizeRole(registeredUser?.role) || role,
+        organizationStatus: normalizeRole(registeredUser?.role) === 'NGO'
+          ? 'approved'
+          : registeredUser?.organizationStatus || user.organizationStatus,
+      };
+      delete sessionUser.passwordHash;
+      delete sessionUser.password;
+      return sessionUser;
     }
     console.error('Stored CONNECT INDIA session has an invalid shape; clearing it.');
   } catch (error) {
@@ -115,6 +158,31 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+  useEffect(() => {
+    function syncRegisteredProfile(event) {
+      if (event.type === 'storage' && event.key !== REGISTERED_USERS_KEY) return;
+      setUser(current => {
+        if (!current || hasRole(current, 'Admin')) return current;
+        const registeredUser = findRegisteredUser(current.email);
+        if (!registeredUser) {
+          window.localStorage.removeItem(STORAGE_KEY);
+          return null;
+        }
+        const updatedUser = { ...current, ...registeredUser };
+        delete updatedUser.passwordHash;
+        delete updatedUser.password;
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedUser));
+        return updatedUser;
+      });
+    }
+    window.addEventListener(USERS_UPDATED_EVENT, syncRegisteredProfile);
+    window.addEventListener('storage', syncRegisteredProfile);
+    return () => {
+      window.removeEventListener(USERS_UPDATED_EVENT, syncRegisteredProfile);
+      window.removeEventListener('storage', syncRegisteredProfile);
+    };
+  }, []);
+
   async function login(userDetails) {
     const role = normalizeRole(userDetails?.role);
     if (!role) throw new Error('Cannot create a session with an unsupported role.');
@@ -131,20 +199,53 @@ export function AuthProvider({ children }) {
       return userWithProfile;
     }
 
-    const email = String(userDetails.email || '').trim();
+    const email = String(userDetails.email || '').trim().toLowerCase();
     const registeredUser = findRegisteredUser(email);
+    if (!registeredUser) throw new Error('No account was found for this email. Please register first.');
+    if (!await verifyPassword(String(userDetails.password || ''), registeredUser.passwordHash)) {
+      throw new Error('The email or password is incorrect.');
+    }
     const normalizedUser = {
       ...registeredUser,
       ...userDetails,
       name: registeredUser?.name || userDetails.name,
       email,
-      role,
+      role: normalizeRole(registeredUser.role),
+      ...(normalizeRole(registeredUser.role) === 'NGO' ? { organizationStatus: 'approved' } : {}),
     };
     delete normalizedUser.password;
+    delete normalizedUser.passwordHash;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizedUser));
-    saveRegisteredUser(normalizedUser);
     setUser(normalizedUser);
     return normalizedUser;
+  }
+
+  async function registerAccount(userDetails) {
+    const role = normalizeRole(userDetails?.role);
+    if (!role || role === 'Admin') throw new Error('Cannot register an unsupported account type.');
+
+    const email = String(userDetails.email || '').trim();
+    if (!email) throw new Error('An email address is required to register.');
+    if (findRegisteredUser(email)) throw new Error('An account with this email address is already registered.');
+
+    const password = String(userDetails.password || '');
+    if (password.length < 8) throw new Error('Password must be at least 8 characters.');
+    const { salt, hash } = await hashPassword(password);
+    const normalizedUser = {
+      ...userDetails,
+      email,
+      role,
+      createdAt: new Date().toISOString(),
+      ...(role === 'NGO' ? { organizationStatus: 'approved' } : {}),
+      passwordHash: { salt, hash },
+    };
+    delete normalizedUser.password;
+    saveRegisteredUser(normalizedUser);
+    const sessionUser = { ...normalizedUser };
+    delete sessionUser.passwordHash;
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(sessionUser));
+    setUser(sessionUser);
+    return sessionUser;
   }
 
   function updateProfile(profileChanges) {
@@ -177,6 +278,6 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
-  return <AuthContext.Provider value={{ user, loading, login, updateProfile, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading, login, registerAccount, updateProfile, logout }}>{children}</AuthContext.Provider>;
 }
 

@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { getDashboardPath, isAdminAccount, useAuth } from './context/auth.js';
-import { RequireAuth, RequireRole } from './components/RouteGuards.jsx';
+import { RequireAuth, RequireContributorAccess, RequireRole } from './components/RouteGuards.jsx';
 import MainLayout from './layouts/MainLayout.jsx';
 import AdminLayout from './layouts/AdminLayout.jsx';
 import NGOLayout from './layouts/NGOLayout.jsx';
@@ -27,6 +27,8 @@ import AdminVolunteers from './pages/AdminVolunteers.jsx';
 import AdminNotifications from './pages/AdminNotifications.jsx';
 import AdminReports from './pages/AdminReports.jsx';
 import AdminSettings from './pages/AdminSettings.jsx';
+import VolunteerDashboard from './pages/VolunteerDashboard.jsx';
+import AdminUsers from './pages/AdminUsers.jsx';
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -44,18 +46,24 @@ export default function App() {
         <Route element={<MainLayout />}>
           <Route path="/home" element={isAdmin ? <Navigate to="/admin" replace /> : <Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/request-help" element={isAdmin ? <Navigate to="/admin" replace /> : <RequestHelp />} />
-          <Route path="/donate" element={isAdmin ? <Navigate to="/admin" replace /> : <Donate />} />
-          <Route path="/volunteer" element={isAdmin ? <Navigate to="/admin/volunteers" replace /> : <Volunteer />} />
           <Route path="/map" element={isAdmin ? <Navigate to="/admin/map" replace /> : <LiveMap />} />
           <Route path="/track" element={isAdmin ? <Navigate to="/admin/requests" replace /> : <RequestStatus />} />
           <Route path="/organizations" element={isAdmin ? <Navigate to="/admin/organizations" replace /> : <Organizations />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/profile" element={<Profile />} />
         </Route>
+        <Route element={<RequireContributorAccess />}>
+          <Route element={<MainLayout />}>
+            <Route path="/request-help" element={<RequestHelp />} />
+            <Route path="/donate" element={<Donate />} />
+          </Route>
+        </Route>
         <Route element={<RequireRole role="User" />}>
           <Route path="/user" element={<MainLayout />}>
             <Route index element={<UserDashboard />} />
+          </Route>
+          <Route path="/volunteer" element={<MainLayout />}>
+            <Route index element={<Volunteer />} />
           </Route>
         </Route>
         <Route element={<RequireRole role="Admin" />}>
@@ -65,6 +73,7 @@ export default function App() {
             <Route path="coordination" element={<Navigate to="/ngo-coordination" replace />} />
             <Route path="organizations" element={<AdminOrganizations />} />
             <Route path="volunteers" element={<AdminVolunteers />} />
+            <Route path="users" element={<AdminUsers />} />
             <Route path="map" element={<LiveMap />} />
             <Route path="notifications" element={<AdminNotifications />} />
             <Route path="reports" element={<AdminReports />} />
@@ -75,11 +84,17 @@ export default function App() {
           </Route>
         </Route>
         <Route element={<RequireRole role="NGO" />}>
+          <Route path="/ngo/pending" element={<Navigate to="/ngo" replace />} />
           <Route path="/ngo" element={<NGOLayout />}>
             <Route index element={<NGODashboard />} />
             <Route path="requests" element={<NGODashboard />} />
             <Route path="profile" element={<Profile />} />
             <Route path="reports" element={<NGODashboard />} />
+          </Route>
+        </Route>
+        <Route element={<RequireRole role="Volunteer" />}>
+          <Route path="/volunteer/dashboard" element={<MainLayout />}>
+            <Route index element={<VolunteerDashboard />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to={dashboardPath} replace />} />

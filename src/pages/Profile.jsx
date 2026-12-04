@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Bell, HeartHandshake, MapPin, Settings } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Bell, HeartHandshake, MapPin, Settings, LogOut, ClipboardList } from 'lucide-react';
+import { StateSelect } from '../components/StateFields.jsx';
 import { hasRole, normalizeRole, useAuth } from '../context/auth.js';
 
 function getProfileFields(user) {
@@ -17,9 +19,12 @@ function getProfileFields(user) {
 
 export default function Profile() {
   const { user, updateProfile } = useAuth();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   const [profile, setProfile] = useState(() => getProfileFields(user));
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState('');
+  const [logoutError, setLogoutError] = useState('');
   const isAdmin = hasRole(user, 'Admin');
   const displayRole = normalizeRole(user?.role) || '';
   const location = profile.location || [profile.district || profile.city, profile.state].filter(Boolean).join(', ');
@@ -53,6 +58,16 @@ export default function Profile() {
       setEditing(false);
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : 'Unable to save profile changes.');
+    }
+  }
+
+  async function handleLogout() {
+    setLogoutError('');
+    try {
+      await logout();
+      navigate('/', { replace: true });
+    } catch (logoutFailure) {
+      setLogoutError(logoutFailure instanceof Error ? logoutFailure.message : 'Unable to log out.');
     }
   }
 
@@ -94,7 +109,7 @@ export default function Profile() {
             </label>
             <label>
               State
-              <input name="state" value={profile.state} onChange={updateField} readOnly={!editing} />
+              <StateSelect name="state" value={profile.state} onChange={updateField} disabled={!editing} />
             </label>
             <label>
               Country
@@ -106,10 +121,13 @@ export default function Profile() {
           {editing && <button className="btn btn-primary form-submit" type="submit">Save Changes</button>}
         </form>
         <aside className="profile-menu">
-          <button type="button"><HeartHandshake />My Requests</button>
-          <button type="button"><MapPin />Saved Locations</button>
-          <button type="button"><Bell />Notifications</button>
-          <button type="button"><Settings />Settings</button>
+          <Link to="/track"><ClipboardList />My Requests</Link>
+          <Link to="/donate"><HeartHandshake />My Contributions</Link>
+          <Link to="/track"><Bell />Notifications</Link>
+          <button type="button" onClick={() => setEditing(true)}><Settings />Settings / Edit Profile</button>
+          {displayRole === 'Volunteer' && <Link to="/volunteer/dashboard"><MapPin />Digital Volunteer ID</Link>}
+          <button type="button" onClick={handleLogout}><LogOut />Logout</button>
+          {logoutError && <p className="auth-error" role="alert">{logoutError}</p>}
         </aside>
       </div>
     </div>

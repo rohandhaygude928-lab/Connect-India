@@ -1,55 +1,44 @@
 import { useState } from 'react';
 import { Bell, Check } from 'lucide-react';
-
-const initialNotifications = [
-  { id: 'notification-1', title: 'Urgent request needs verification', detail: 'CI-4821 · Flood and Water Supply · Ramnagar, Purnia', time: '5 minutes ago', read: false },
-  { id: 'notification-2', title: 'Organization submitted registration documents', detail: 'Bihar Relief Team · Purnia', time: '28 minutes ago', read: false },
-  { id: 'notification-3', title: 'Volunteer assignment accepted', detail: 'CI-4817 · Medical Assistance · Madhubani', time: '1 hour ago', read: true },
-];
+import { useCommunity } from '../context/community.js';
 
 export default function AdminNotifications() {
-  const [notifications, setNotifications] = useState(initialNotifications);
-  const unreadCount = notifications.filter(notification => !notification.read).length;
+  const [readIds, setReadIds] = useState([]);
+  const { organizations, volunteerApplications, requests } = useCommunity();
+  const notifications = [
+    ...organizations.map(record => ({ id: record.id, name: record.name, kind: 'organization registration', status: record.status, createdAt: record.createdAt, city: record.city, district: record.district, state: record.state })),
+    ...volunteerApplications.map(record => ({ id: record.id, name: record.name, kind: 'volunteer application', status: record.status, createdAt: record.createdAt, city: record.city, district: record.district, state: record.state })),
+    ...requests.map(record => ({ id: record.id, name: record.title, kind: 'relief request', status: record.status, createdAt: record.createdAt, city: record.targetCity, district: record.targetDistrict, state: record.targetState })),
+  ].sort((left, right) => new Date(right.createdAt) - new Date(left.createdAt));
+  const unreadCount = notifications.filter(notification => !readIds.includes(notification.id)).length;
 
   function markRead(id) {
-    setNotifications(current => current.map(notification => (
-      notification.id === id ? { ...notification, read: true } : notification
-    )));
+    setReadIds(current => current.includes(id) ? current : [...current, id]);
   }
 
   function markAllRead() {
-    setNotifications(current => current.map(notification => ({ ...notification, read: true })));
+    setReadIds(notifications.map(notification => notification.id));
   }
 
   return (
     <div className="dashboard-page">
-      <div className="page-title">
-        <div>
-          <h1>Notifications</h1>
-          <p>{unreadCount} unread operational updates.</p>
-        </div>
-        <button className="btn btn-outline" type="button" onClick={markAllRead} disabled={unreadCount === 0}>Mark all read</button>
-      </div>
-      <div className="demo-note">Demo notifications are illustrative.</div>
+      <div className="page-title"><div><h1>Notifications</h1><p>{unreadCount} unread registration or request update(s).</p></div><button className="btn btn-outline" type="button" onClick={markAllRead} disabled={unreadCount === 0}>Mark all read</button></div>
       <div className="admin-record-list">
-        {notifications.map(notification => (
-          <article className={`admin-record admin-notification${notification.read ? ' is-read' : ''}`} key={notification.id}>
-            <div className="admin-record-copy">
-              <div className="admin-record-title">
-                <Bell size={17} aria-hidden="true" />
-                <h2>{notification.title}</h2>
-                {!notification.read && <span className="admin-badge status-pending">New</span>}
+        {notifications.map(notification => {
+          const isRead = readIds.includes(notification.id);
+          const location = [notification.city, notification.district, notification.state].filter(Boolean).join(', ');
+          return (
+            <article className={`admin-record admin-notification${isRead ? ' is-read' : ''}`} key={`${notification.kind}-${notification.id}`}>
+              <div className="admin-record-copy">
+                <div className="admin-record-title"><Bell size={17} aria-hidden="true" /><h2>{notification.name}</h2><span className={`admin-badge status-${notification.status}`}>{notification.kind} · {notification.status}</span>{!isRead && <span className="admin-badge status-pending">New</span>}</div>
+                {location && <p>{location}</p>}
+                <small>{new Date(notification.createdAt).toLocaleString()}</small>
               </div>
-              <p>{notification.detail}</p>
-              <small>{notification.time}</small>
-            </div>
-            {!notification.read && (
-              <button className="btn btn-ghost" type="button" onClick={() => markRead(notification.id)}>
-                <Check size={15} /> Mark read
-              </button>
-            )}
-          </article>
-        ))}
+              {!isRead && <button className="btn btn-ghost" type="button" onClick={() => markRead(notification.id)}><Check size={15} /> Mark read</button>}
+            </article>
+          );
+        })}
+        {notifications.length === 0 && <div className="panel admin-empty">No organization, volunteer, or relief request updates yet.</div>}
       </div>
     </div>
   );

@@ -1,11 +1,14 @@
 import { ClipboardList, House, MapPin, UserRound } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import { getDashboardPath, hasRole, useAuth } from '../context/auth.js';
 
 export default function MobileBottomNav() {
+  const { user } = useAuth();
+  const isAdmin = hasRole(user, 'Admin');
   const items = [
-    ['Home', '/home', House],
-    ['Map', '/map', MapPin],
-    ['Requests', '/track', ClipboardList],
+    ['Home', isAdmin ? '/admin' : getDashboardPath(user), House],
+    ['Map', isAdmin ? '/admin/map' : '/map', MapPin],
+    ['Requests', isAdmin ? '/admin/requests' : hasRole(user, 'NGO') ? '/ngo/requests' : hasRole(user, 'Volunteer') ? '/volunteer/dashboard' : '/track', ClipboardList],
     ['Profile', '/profile', UserRound],
   ];
   return (

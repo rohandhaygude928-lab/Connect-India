@@ -1,0 +1,76 @@
+.status-approved,
+.status-resolved,
+.status-verified { background: #eaf8f1; color: #137b4d; }
+.status-rejected,
+.status-cancelled { background: #fff0ef; color: #c9312b; }
+.status-assigned,
+.status-in_progress { background: #edf4ff; color: #0866d9; }
+.status-pending { background: #fff6df; color: #a86b00; }
+.status-pill { text-transform: capitalize; }
+.muted { color: #718096; font-size: 12px; }
+.request-tracking-select { display: grid; gap: 7px; width: min(520px, 84%); margin: 0 auto 50px; font-size: 13px; font-weight: 700; }
+.request-tracking-select select { min-height: 42px; border: 1px solid #dce4ed; border-radius: 7px; padding: 8px 10px; background: #fff; }
+.tracking-card { background: #fff; border: 1px solid #edf1f6; border-radius: 12px; padding: 26px; }
+.tracking-assignee { color: #40516a; font-size: 13px; }
+.organization-pending-card { width: min(760px, 92%); margin: 32px auto; padding: 30px; }
+.organization-pending-card h1 { font-family: Manrope, sans-serif; font-size: 25px; }
+.organization-pending-card > p { color: #718096; line-height: 1.65; }
+.organization-pending-card .btn { margin-top: 20px; }
+.organization-pending-card .admin-record-copy { margin-top: 24px; }
+.organization-pending-card .admin-record-copy h2 { display: flex; align-items: center; gap: 8px; }
+.organization-profile-panel { margin-top: 16px; }
+.organization-profile-panel .form-grid { padding-top: 14px; }
+.organization-profile-panel .form-grid > button { grid-column: 1 / -1; width: fit-content; }
+.ngo-request-card .admin-record-list { margin-top: 12px; }
+.routed-match-list { min-width: 220px; }
+.routed-match-list p { display: flex; align-items: center; gap: 6px; }
+.volunteer-application-summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 16px; }
+.volunteer-application-summary h2 { margin: 6px 0; font-size: 18px; }
+.volunteer-application-summary p { margin: 0; color: #718096; font-size: 12px; }
+.digital-id-section { width: min(720px, 100%); margin: 0 auto 18px; }
+.digital-id-card { min-height: 260px; overflow: hidden; border-radius: 16px; padding: 24px 28px; color: #fff; background: linear-gradient(135deg, #071b35 0%, #0c3566 65%, #0866d9 100%); box-shadow: 0 16px 38px rgba(7, 27, 53, .2); }
+.digital-id-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.2); }
+.digital-id-head strong,.digital-id-head span { display: block; }
+.digital-id-head strong { font-family: Manrope, sans-serif; font-size: 20px; }
+.digital-id-head span,.digital-id-label { color: #c5d8f1; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+.digital-id-head svg { color: #8fe0b8; }
+.digital-id-label { margin-top: 16px; }
+.digital-id-number { margin-top: 5px; color: #fff; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; }
+.digital-id-card h2 { margin: 10px 0 2px; font-family: Manrope, sans-serif; font-size: 23px; }
+.digital-id-card p { margin: 3px 0; color: #d7e4f5; font-size: 12px; overflow-wrap: anywhere; }
+.digital-id-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 12px; }
+.volunteer-task-list { margin-top: 18px; }
+.volunteer-task-list > .admin-record { margin-top: 10px; }
+.request-tracking-select + .tracking-card { margin-top: -28px; }
+.map-filters { align-items: center; }
+.map-filters label { color: #516174; font-size: 12px; font-weight: 700; }
+.map-filters input { width: min(260px, 30vw); min-height: 38px; border: 1px solid #dce4ed; border-radius: 7px; padding: 8px 10px; }
+.profile-menu a,.profile-menu button { width: 100%; min-height: 44px; padding: 0 9px; border: 0; border-bottom: 1px solid #edf1f6; background: #fff; color: #30425a; display: flex; align-items: center; gap: 9px; font-size: 12px; text-align: left; }
+.profile-menu a:hover,.profile-menu button:hover { color: #0866d9; background: #f7faff; }
+.profile-menu a svg,.profile-menu button svg { width: 17px; color: #0866d9; }
+.admin-report-card { color: inherit; }
+.request-stepper + .muted { margin: -12px 0 18px; }
+.admin-record-copy .muted { display: block; }
+
+@media (max-width: 780px) {
+  .request-tracking-select { width: calc(100% - 32px); margin-bottom: 40px; }
+  .tracking-card { padding: 18px; }
+  .digital-id-card { min-height: 240px; padding: 20px; }
+  .digital-id-actions { justify-content: stretch; }
+  .digital-id-actions .btn { flex: 1; }
+  .organization-pending-card { margin: 18px auto 70px; padding: 22px; }
+  .volunteer-application-summary { align-items: flex-start; flex-direction: column; }
+  .map-toolbar { height: auto; align-items: flex-start; flex-direction: column; gap: 12px; padding: 18px 16px; }
+  .map-filters { width: 100%; flex-wrap: wrap; }
+  .map-filters input { width: 100%; }
+}
+
+@media print {
+  body.print-volunteer-id * { visibility: hidden !important; }
+  body.print-volunteer-id .digital-id-section,
+  body.print-volunteer-id .digital-id-section * { visibility: visible !important; }
+  body.print-volunteer-id .digital-id-section { position: fixed; top: 24px; left: 24px; width: 720px; margin: 0; }
+  body.print-volunteer-id .digital-id-actions { display: none !important; }
+  body.print-volunteer-id .digital-id-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none; }
+}
+
