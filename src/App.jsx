@@ -34,13 +34,13 @@ export default function App() {
   const { user, loading } = useAuth();
   if (loading) return <div className="auth-loading" role="status">Checking your CONNECT INDIA session...</div>;
 
-  const dashboardPath = getDashboardPath(user);
   const isAdmin = isAdminAccount(user);
+  const dashboardPath = isAdmin ? '/admin' : getDashboardPath(user);
 
   return (
     <Routes>
       <Route path="/" element={user ? <Navigate to={dashboardPath} replace /> : <Landing />} />
-      <Route path="/login" element={user ? <Navigate to={dashboardPath} replace /> : <Login />} />
+      <Route path="/login" element={user ? <Navigate to={isAdmin ? '/admin' : dashboardPath} replace /> : <Login />} />
       <Route path="/register" element={user ? <Navigate to={dashboardPath} replace /> : <Register />} />
       <Route element={<RequireAuth />}>
         <Route element={<MainLayout />}>

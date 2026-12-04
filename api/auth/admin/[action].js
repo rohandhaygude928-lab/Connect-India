@@ -91,7 +91,7 @@ export default function adminAuth(request, response) {
 
   if (!adminPassword || !sessionSecret) {
     return sendJson(response, 503, {
-      message: 'Admin authentication is not configured on the server.',
+      message: 'Set CONNECT_INDIA_ADMIN_PASSWORD and CONNECT_INDIA_ADMIN_SESSION_SECRET as server-only environment variables.',
     });
   }
 

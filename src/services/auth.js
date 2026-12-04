@@ -33,12 +33,15 @@ function validateAdminUser(user) {
   return { name: ADMIN_NAME, email: ADMIN_EMAIL, role: 'admin', phone: ADMIN_PHONE };
 }
 
-export async function loginAdmin({ email, password }) {
+export async function loginAdmin({ name, role, email, password }) {
+  const submittedName = typeof name === 'string' ? name.trim() : '';
   if (
     typeof email !== 'string'
     || email.trim().toLowerCase() !== ADMIN_EMAIL
     || typeof password !== 'string'
     || password.length === 0
+    || (submittedName && submittedName.toLowerCase() !== ADMIN_NAME.toLowerCase())
+    || (role && normalizeRole(role) !== 'Admin')
   ) {
     throw new Error(ADMIN_VERIFICATION_ERROR);
   }
@@ -49,7 +52,7 @@ export async function loginAdmin({ email, password }) {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email: email.trim(), password }),
     });
   } catch {
     throw new Error('Admin authentication service is unavailable. Please try again later.');

@@ -191,6 +191,8 @@ export function AuthProvider({ children }) {
 
     if (email === ADMIN_EMAIL) {
       const adminUser = await loginAdmin({
+        name: userDetails?.name,
+        role: userDetails?.role,
         email,
         password,
       });

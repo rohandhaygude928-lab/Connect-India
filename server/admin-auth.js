@@ -104,7 +104,7 @@ const server = createServer(async (request, response) => {
     if (request.method === 'POST' && pathname === '/api/auth/admin/login') {
       if (!ADMIN_PASSWORD) {
         return sendJson(response, 503, {
-          message: 'Admin authentication is not configured on the server.',
+          message: 'Set CONNECT_INDIA_ADMIN_PASSWORD in the local server environment.',
         });
       }
 
