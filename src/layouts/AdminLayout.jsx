@@ -24,7 +24,7 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="dashboard-shell admin-aura-frame">
+    <div className="dashboard-shell">
       <Sidebar role="admin" />
       <div className="dashboard-main">
         <header className="dashboard-topbar admin-dashboard-topbar">

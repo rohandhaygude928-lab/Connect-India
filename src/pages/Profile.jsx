@@ -90,7 +90,7 @@ export default function Profile() {
   }
 
   return (
-    <div className={`form-page profile-page${isAdmin ? ' admin-profile-page admin-aura-frame' : ''}`}>
+    <div className={`form-page profile-page${isAdmin ? ' admin-profile-page' : ''}`}>
       <div className="profile-header">
         <div className="profile-avatar">
           {user?.idPhoto

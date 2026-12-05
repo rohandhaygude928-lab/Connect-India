@@ -81,38 +81,54 @@
 .upi-copy-button,.upi-pay-button { width: 100%; min-height: 40px; }
 .upi-payment-feedback { margin: 0; color: #718096; font-size: 10px; line-height: 1.5; }
 .upi-payment-feedback.is-error { color: #c9312b; }
-@property --admin-aura-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-.admin-aura-frame { position: relative; isolation: isolate; }
-.admin-aura-frame::after {
+.app-aura-border {
   position: fixed;
-  z-index: 80;
-  inset: 7px;
-  border: 4px solid rgba(8,102,217,.48);
-  border-radius: 16px;
-  background: transparent;
-  filter: drop-shadow(0 0 12px rgba(8,102,217,.62)) drop-shadow(0 0 24px rgba(255,153,51,.34));
-  opacity: .96;
+  z-index: 9998;
+  inset: 5px;
+  border-radius: 14px;
+  overflow: hidden;
   pointer-events: none;
+}
+.app-aura-border::before,
+.app-aura-edge {
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.app-aura-border::before {
+  inset: 0;
+  border: 1px solid rgba(8,102,217,.62);
+  box-shadow: inset 0 0 8px rgba(8,102,217,.32), 0 0 15px rgba(8,102,217,.45);
   content: "";
-  animation: admin-aura-rotate 9s linear infinite;
 }
-@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
-  .admin-aura-frame::after {
-    border-color: transparent;
-    background: conic-gradient(from var(--admin-aura-angle), transparent 0deg, rgba(8,102,217,.22) 18deg, rgba(8,102,217,1) 42deg, rgba(22,163,106,.92) 64deg, rgba(255,153,51,.94) 82deg, rgba(255,153,51,.12) 106deg, transparent 132deg, transparent 360deg) border-box;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
+.app-aura-edge {
+  z-index: 1;
+  opacity: .96;
+  filter: drop-shadow(0 0 8px rgba(8,102,217,.96)) drop-shadow(0 0 16px rgba(255,153,51,.7));
+  background: linear-gradient(90deg, transparent 0%, rgba(8,102,217,.25) 25%, #0866d9 38%, #ffffff 46%, #16a36a 55%, #ff9933 67%, rgba(229,57,53,.45) 76%, transparent 100%);
+  background-size: 200% 100%;
+  animation: app-aura-horizontal 3.8s linear infinite;
 }
+.app-aura-edge-top,
+.app-aura-edge-bottom { right: 0; left: 0; height: 5px; }
+.app-aura-edge-top { top: 0; }
+.app-aura-edge-bottom { bottom: 0; animation-delay: -1.9s; animation-direction: reverse; }
+.app-aura-edge-right,
+.app-aura-edge-left {
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background-image: linear-gradient(180deg, transparent 0%, rgba(8,102,217,.25) 25%, #0866d9 38%, #ffffff 46%, #16a36a 55%, #ff9933 67%, rgba(229,57,53,.45) 76%, transparent 100%);
+  background-size: 100% 200%;
+  animation-name: app-aura-vertical;
+}
+.app-aura-edge-right { right: 0; animation-delay: -.95s; animation-direction: reverse; }
+.app-aura-edge-left { left: 0; animation-delay: -2.85s; }
 .admin-profile-page .profile-header { height: auto; min-height: 130px; }
 .admin-profile-page .profile-header > div:nth-child(2) { min-width: 0; }
 .admin-profile-page .profile-header h1 { overflow-wrap: anywhere; }
-@keyframes admin-aura-rotate { to { --admin-aura-angle: 360deg; } }
+@keyframes app-aura-horizontal { to { background-position: 100% 0; } }
+@keyframes app-aura-vertical { to { background-position: 0 100%; } }
 .volunteer-task-list { margin-top: 18px; }
 .volunteer-task-list > .admin-record { margin-top: 10px; }
 .request-tracking-select + .tracking-card { margin-top: -28px; }
@@ -256,6 +272,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .admin-aura-frame::after { animation: none; opacity: .62; }
+  .app-aura-edge { animation: none; }
 }
 

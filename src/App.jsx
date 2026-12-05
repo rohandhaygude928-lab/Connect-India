@@ -39,6 +39,13 @@ export default function App() {
   const dashboardPath = isAdmin ? '/admin' : getDashboardPath(user);
 
   return (
+    <>
+      <div className="app-aura-border" aria-hidden="true">
+        <span className="app-aura-edge app-aura-edge-top" />
+        <span className="app-aura-edge app-aura-edge-right" />
+        <span className="app-aura-edge app-aura-edge-bottom" />
+        <span className="app-aura-edge app-aura-edge-left" />
+      </div>
     <Routes>
       <Route path="/" element={user ? <Navigate to={dashboardPath} replace /> : <Landing />} />
       <Route path="/login" element={user ? <Navigate to={isAdmin ? '/admin' : dashboardPath} replace /> : <Login />} />
@@ -101,5 +108,6 @@ export default function App() {
         <Route path="*" element={<Navigate to={dashboardPath} replace />} />
       </Route>
     </Routes>
+    </>
   );
 }
